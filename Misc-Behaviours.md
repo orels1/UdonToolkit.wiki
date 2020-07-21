@@ -14,5 +14,7 @@
 
 ## Area Trigger
 
+## Interact Trigger
+
 ## Object Boundary Trigger
 
