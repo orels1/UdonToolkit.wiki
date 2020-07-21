@@ -1,6 +1,4 @@
-# Attributes
-
-A collection of attributes to create custom UIs for your own behaviours
+> A collection of attributes to create custom UIs for your own behaviours
 
 ## Class Attributes
 
