@@ -1,4 +1,4 @@
-## [Udon Toolkit](https://github.com/orels1/UdonToolkit/wiki/UdonToolkit)
+## [Udon Toolkit](https://github.com/orels1/UdonToolkit/wiki/Udon-Toolkit)
 
 ## [Misc Behaviours](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours)
 
