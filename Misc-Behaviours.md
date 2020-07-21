@@ -4,6 +4,10 @@
 
 ## Networked Trigger
 
+## Area Trigger
+
+## Interact Trigger
+
 ## Lerped Follower
 
 ## Skybox Adjustment
@@ -11,10 +15,6 @@
 ## Fog Adjustment
 
 ## Secret Actions
-
-## Area Trigger
-
-## Interact Trigger
 
 ## Object Boundary Trigger
 
