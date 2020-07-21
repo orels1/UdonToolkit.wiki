@@ -1,20 +1,21 @@
-## Universal Tracker
+> A collection of small, general / single purpose built behaviours
 
-## Universal Action
+## Movement / Tracking
 
-## Networked Trigger
+### Universal Tracker
+### Lerped Follower
 
-## Area Trigger
+## Triggers / Actions
 
-## Interact Trigger
+### Universal Action
+### Secret Actions
+### Networked Trigger
+### Area Trigger
+### Interact Trigger
+### Object Boundary Trigger
 
-## Object Boundary Trigger
+## Visuals
 
-## Lerped Follower
-
-## Skybox Adjustment
-
-## Fog Adjustment
-
-## Secret Actions
+### Skybox Adjustment
+### Fog Adjustment
 
