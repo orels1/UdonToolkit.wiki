@@ -8,6 +8,8 @@
 
 ## Interact Trigger
 
+## Object Boundary Trigger
+
 ## Lerped Follower
 
 ## Skybox Adjustment
@@ -15,6 +17,4 @@
 ## Fog Adjustment
 
 ## Secret Actions
-
-## Object Boundary Trigger
 
