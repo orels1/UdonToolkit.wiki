@@ -120,7 +120,7 @@ _Sends events to udon behaviours based on the player's name_
 #### Parameters
 
 - **Active**: Determines if the actions will be executed  on Start
-- **Actions List**: A list of Udon Behaviours and Events to send to them
+- **Actions List**: A list of Player Names and Udon Behaviours to send `Trigger` events to
 
 #### Events
 
@@ -129,6 +129,8 @@ _Sends events to udon behaviours based on the player's name_
 #### Usage / Examples
 
 Ever wanted to have something special activate only for particular users? This behaviour does exactly that! Combine this with Universal Action to do something special for that user, or specify behaviours of your own.
+
+Make sure whatever you're trying to send an event to actually expects the `Trigger` event. Most of Udon Toolkit will work with this.
 
 If sending events once isn't enough - you can use the `Trigger` event to fire it again.
 
