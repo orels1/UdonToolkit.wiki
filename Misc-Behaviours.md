@@ -184,8 +184,55 @@ The UI will try to guide you around the main pitfalls, but in short - you should
 - Generally speaking you would want the `Area Trigger` to be on the `MirrorReflection` layer to avoid some weird vrchat issues, unless you have a case where you need a custom layer, e.g. like the one described above
 - Do not use the `Networked` option if `Collide With` is set to `Player`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance. A good rule of thumb when it comes to things like this goes like: "if everyone can see object X enter trigger Y - you can keep everything local"
 
+***
+
 ### Interact Trigger
+
+_Makes something react to player interaction, VRC SDK2-style_
+
+#### Parameters
+
+- **Active**: Specifies whether the object from being interactible
+- **Interaction Text**: Sets the text shown when hovering over the object
+- **Proximity**: Sets the interaction distance of the object
+- **Networked**: Specifies whehter the Udon Events should be sent to other players
+- **Network Target**: Specifies who to send the Udon Events to
+- **Udon Events**: A list of Udon Behaviours and Events to send
+
+#### Methods
+
+- **Interact**: Sends events to provided Udon Behaviours
+- **Activate**: Activates the behaviour so the object will become interactable
+- **Deactivate**: Deactivates the behaviour so the object will no longer be interactable
+- **Toggle**: Toggles the active state, provided for convinience
+
+#### Usage / Examples
+
+This is an almost one to one equivalent of the VRC SDK2 `Interact` trigger. Use in combination with `Universal Action` to do something when user clicks on an object.
+
+`Activate`/`Deactivate`/`Toggle` events will also allow you to disable the highlight on the object, if you don't want it to be interactable anymore.
+
 ### Object Boundary Trigger
+
+_Sends Events to Udon Behaviours if a target object crosses a particular threshold and disables itself (by default_
+
+#### Parameters
+
+- **Active**: Toggles the threshold checks on and off
+- **Target**: The target object to observe
+- **Cross Mode**: Makes this trigger run every time the Target crosses the threshold (either way), also makes it so the trigger doesnt disable itself after the threshold is crossed
+- **Test Mode**: Specifies whether the trigger will fire if ALL or ANY of the specifies boundaries are crossed
+- **Boundary List**: A list of conditions and coordinates to check against, e.g. `Above Y: 10` will make the trigger fire events if the Target gets above 10 units on Y coordinate
+- **Networked**: Specifies whehter the Udon Events should be sent to other players
+- **Network Target**: Specifies who to send the Udon Events to
+- **Udon Events**: A list of Udon Behaviours and Events to send
+
+#### Events
+
+- **Trigger**: Fires the events specified in the Udon Events list
+- **Activate**: Activates the behaviour so it will start checking the boundaries
+- **Deactivate**: Deactivates the behaviour so it will no perform any checks
+- **Toggle**: Toggles the active state, provided for convinience
 
 ## Visuals
 
