@@ -4,6 +4,11 @@ This also includes a system of attributes that allow you to utilize the same UI 
 
 If you find that something is broken or works not as you would expect - please ping me in the [discord server](https://discord.com/invite/fR869XP), or better - create a [new issue](https://github.com/orels1/UdonToolkit/issues/new).
 
+## Requirements
+
+- [VRC SDK3 with Udon](https://vrchat.com/home/download)
+- [Udon Sharp Compiler](https://github.com/Merlin-san/UdonSharp)
+
 ## How to use
 
 - Find a behaviour you need in the list on the right
@@ -15,3 +20,8 @@ If you find that something is broken or works not as you would expect - please p
 ## Known Issues
 
 - Prefabs are fundamentally broken in Udon as of July 2020. Toolkit will show a warning if you will try to use a prefab, it is **highly recommended** to unpack the prefab before editing anything, as values can just reset to whatever they were before when entering play mode
+
+## Thanks
+
+- To VRC Team for making Udon which actually made me learn C# and Unity Editor Tools development
+- To Merlin for making [Udon Sharp](https://github.com/Merlin-san/UdonSharp) without which none of this wouldn't have been possible
