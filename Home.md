@@ -2,6 +2,8 @@ Udon Toolkit is a project aimed at simplifying usage of Udon by providing a set 
 
 This also includes a system of attributes that allow you to utilize the same UI elements when building your own behaviours!
 
+If you find that something is broken or works not as you would expect - please ping me in the [discord server](https://discord.com/invite/fR869XP), or better - create a [new issue](https://github.com/orels1/UdonToolkit/issues/new).
+
 ## How to use
 
 - Find a behaviour you need in the list on the right
