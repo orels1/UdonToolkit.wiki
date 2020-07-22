@@ -1,5 +1,7 @@
 ## [Udon Toolkit](https://github.com/orels1/UdonToolkit/wiki)
 
+[General Usage Guide](https://github.com/orels1/UdonToolkit/wiki)
+
 ## [Misc Behaviours](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours)
 
 A collection of small, general / single purpose built behaviours
