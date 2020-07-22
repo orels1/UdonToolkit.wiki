@@ -8,6 +8,12 @@ Before using any of these behaviours, check the [general usage guide](https://gi
 - **Events** list describes all the exposed custom events the component expects to recieve. Most things that are expected to be "Triggered" in some way usually have a `Trigger` event exposed. The full list of events can also be seen at the bottom of the behaviour UI with a convinience button for you to use while testing in editor.
 - **Usage / Examples** is a freeform section with some personal usage advice and other notes
 
+### Overall approach
+
+You can generally split the things below into `Triggers` and `Actions` (plus some extras), one group captures player interactions in some way - the other performs some actions in response.
+
+Most of the time you would add a bunch of `Universal Action` behaviours to the scene and then trigger them from all the different trigger behaviours listed on this page. But this system can also easily interact with other things in your world outside of Udon Toolkit! So don't feel limited by the `Universal Action` and use the `Udon Events` list with other behaviours to mix and match stuff.
+
 ## Movement / Tracking
 
 ### Universal Tracker
@@ -108,8 +114,76 @@ The major thing to note here is to make sure that the component and the game obj
 ***
 
 ### Secret Actions
+
+_Sends events to udon behaviours based on the player's name_
+
+#### Parameters
+
+- **Active**: Determines if the actions will be executed  on Start
+- **Actions List**: A list of Udon Behaviours and Events to send to them
+
+#### Events
+
+- **Trigger**: Executes the logic again, you will probably want this to be called from the network to run for everyone again
+
+#### Usage / Examples
+
+Ever wanted to have something special activate only for particular users? This behaviour does exactly that! Combine this with Universal Action to do something special for that user, or specify behaviours of your own.
+
+If sending events once isn't enough - you can use the `Trigger` event to fire it again.
+
+***
+
 ### Networked Trigger
+
+_A "proxy" of sorts that expects a "Trigger" event and sends Networked events to specified behaviours_
+
+#### Parameters
+
+- **Event Target**: Specifies who to send the events to
+- **Udon Events List**: A list of Udon Behaviours and events to send to them
+
+#### Methods
+
+- **Trigger**: Fires the events on the provided behaviour over the network
+
+#### Usage / Examples
+
+Think about this as a very slimmed down Universal Action that can only send events to other Udon Behaviours. While its not that useful on its own - it might serve as a nice layer between UI Buttons and some other behaviours that you want to call for everyone in the room, or their owners.
+
+You can achieve the same things by using Universal Action and checking the `Networked` checkbox, but it is heavier as is, so this separation is just a way to simplify things.
+
+***
+
 ### Area Trigger
+
+_Sends events to other behaviours when an object enters and exits a trigger collider_
+
+#### Parameters
+
+- **Active**: Specifies whether the triggers will fire, as just disabling the object doesn't stop it from reacting to enter/exit events
+- **Collide With**: Specifies the list of layers to filter out the objects you don't want to react to
+- **Networked**: Specifies wether the events should be sent over the network or only fired locally
+- **Network Target**: Specifies who to send the network events to
+- **Enter Events List**: A list of Udon Behaviours and Events to send when the correct object enters the trigger collider
+- **Exit Events List**: A list of Udon Behaviours and Events to send when the correct object exits the trigger collider
+
+#### Events
+
+- **Activate**: Activates the behaviour so it will react to objects
+- **Deactivate**: Deactivates the behaviour so it will no longer react
+- **Toggle**: Toggles the active state, provided for convinience
+
+#### Usage / Examples
+
+This is an equivalent of VRC SDK2's `Trigger Enter` and `Trigger Exit` triggers with some small exceptions due to current Udon limitations (as of July 2020).
+
+The UI will try to guide you around the main pitfalls, but in short - you should follow this small set of rules to have everything working as expected.
+
+- Setting `Collide With` to either `Player` or `PlayerLocal` on one of the default layers - won't work, as vrchat doesn't allow us to check whether the player is local or remote. One of the solutions to this is to create a new layer in unity, make it collide with either of these and set the `Area Trigger` to it
+- Generally speaking you would want the `Area Trigger` to be on the `MirrorReflection` layer to avoid some weird vrchat issues, unless you have a case where you need a custom layer, e.g. like the one described above
+- Do not use the `Networked` option if `Collide With` is set to `Player`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance. A good rule of thumb when it comes to things like this goes like: "if everyone can see object X enter trigger Y - you can keep everything local"
+
 ### Interact Trigger
 ### Object Boundary Trigger
 
