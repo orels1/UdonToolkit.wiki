@@ -309,3 +309,40 @@ _Switches between two different fog settings - instantly, or over time_
 
 Very similar to [`Skybox Adjustment`](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours/#skybox-adjustment) in terms of functionality.  
 Set the Default and Active setting and then use something like an `Area Trigger` to switch between them when a player enters or exits a particular area.
+
+## Advanced
+
+> This area intended more for people developing their own Udon stuff just to make their life easier and more organized, be advised
+
+### UI Readout
+
+_Takes compatible variable values from one Udon Behaviour and displays them in UI Text or UI Slider elements, with formatting support_
+
+#### Parameters
+
+- **Active**: Turns the value update on and off
+- **Source**: The source of the values
+- **Text Readouts List**: A list of variables that can be converted to text and UI Text components to display them in
+- **Text Readout Formats**: A list of formatting rules applied to each readout value. **It is very important to have the same amount of elements in both List and Format arrays**. More on that below
+- **Slider Readouts List**: A list of numeric variables that can be assigned to a value of a UI Slider
+- **Slider Readouts Multipliers**: A list of multipliers that each variable value will be multiplied by, same rule as formats apply
+
+#### Events
+
+- **Activate**: Activates the behaviour so it will start reading fresh values
+- **Deactivate**: Deactivates the behaviour so it stop reading values
+- **Toggle**: Toggles the active state, provided for convinience
+
+#### Usage / Examples
+
+> The values are grabbed and assigned in `LateUpdate` to have the most up to date values possible
+
+**Important**: always make sure that Formats and Multipliers lists have at last as many elements as Text Readouts and Slider Readouts lists respectively. The UI should generate the lists for you filled with default values, but it doesnt hurt to double check. Each row of the Formats / Multipliers list corresponds to the same row in the Text/Slider lists.
+
+The formatter works by replacing `{0}` in whatever text you provide to each formatter with the value of the variable. So something like `Speed: {0} u/s` for a variable `speed` in the `Target` that has value of `10` will result in `Speed: 10 u/s` being displayed in the text element.
+
+Multipliers work in a similar fashion - by multiplying a corresponding variable value by this multiplier before passing it to a slider.
+
+`UI Readout` is built to provide a quick way of setting up something like a HUD you can attach to player's head via `Unversal Tracker` that would print out all the needed information from something like a flight system, or a combat system of some sorts. It will pre-populate lists of compatible variables for you, so you wouldn't need to dig into the code to figure out what you can display.
+
+Note that this process can be performance heavy, so you don't want many of these beahviours running at all times, use the `Toggle` event to only read values when needed.
