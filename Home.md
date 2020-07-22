@@ -33,4 +33,4 @@ If you find that something is broken or works not as you would expect - please p
 ## Thanks
 
 - To VRC Team for making Udon which actually made me learn C# and Unity Editor Tools development
-- To Merlin for making [Udon Sharp](https://github.com/Merlin-san/UdonSharp) without which none of this wouldn't have been possible
+- To Merlin for making [Udon Sharp](https://github.com/Merlin-san/UdonSharp) without which none of this would've been possible
