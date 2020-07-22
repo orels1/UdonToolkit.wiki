@@ -5,13 +5,13 @@
 A collection of small, general / single purpose built behaviours
 
 [Universal Tracker](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#universal-tracker)  
+[Lerped Follower](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#lerped-follower)  
 [Universal Action](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#universal-action)  
 [Secret Actions](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#secret-actions)  
 [Networked Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#networked-trigger)  
 [Area Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#area-trigger)  
 [Interact Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-behaviours#interact-trigger)  
 [Object Boundary Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#object-boundary-trigger)  
-[Lerped Follower](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#lerped-follower)  
 [Skybox Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#skybox-adjustment)  
 [Fog Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#fog-adjustment)  
 
