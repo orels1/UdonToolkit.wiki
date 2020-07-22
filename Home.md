@@ -24,6 +24,8 @@ If you find that something is broken or works not as you would expect - please p
 - A new component with all the corresponding UI and parameters should appear, alongside an Udon Behaviour component that has a behaviour already attached.
 - If its your first time using Udon Toolkit, you might want to click "Compile All Behaviours", after that you can leave the Udon Behaviour component alone, you will only ever need to interact with the custom Controller UI if everything works as expected
 
+> **Tip**: You can click on the small blue book icon on the Controller component to open the docs for that particular controller
+
 ## Known Issues
 
 - Prefabs are fundamentally broken in Udon as of July 2020. Toolkit will show a warning if you will try to use a prefab, it is **highly recommended** to unpack the prefab before editing anything, as values can just reset to whatever they were before when entering play mode
