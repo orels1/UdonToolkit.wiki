@@ -9,6 +9,13 @@ If you find that something is broken or works not as you would expect - please p
 - [VRC SDK3 with Udon](https://vrchat.com/home/download)
 - [Udon Sharp Compiler](https://github.com/Merlin-san/UdonSharp)
 
+## Installation
+
+- Grab the latest package [from releases](https://github.com/orels1/UdonToolkit/releases/tag/v0.1.1)
+- Import it into the project
+
+> It is required to use the default path as for now asset paths are hardcoded
+
 ## How to use
 
 - Find a behaviour you need in the list on the right
