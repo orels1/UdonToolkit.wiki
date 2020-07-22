@@ -1,13 +1,112 @@
 > A collection of small, general / single purpose built behaviours
 
+Before using any of these behaviours, check the [general usage guide](https://github.com/orels1/UdonToolkit/wiki).
+
+### How to read the docs
+
+- **Parameters** list describes all the public variables and settings exposed to you, some of them are UI only, so if you're planning to modify them via other udon behaviours - make sure to check the actual `UdonBehaviour` component on the same object.
+- **Events** list describes all the exposed custom events the component expects to recieve. Most things that are expected to be "Triggered" in some way usually have a `Trigger` event exposed. The full list of events can also be seen at the bottom of the behaviour UI with a convinience button for you to use while testing in editor.
+- **Usage / Examples** is a freeform section with some personal usage advice and other notes
+
 ## Movement / Tracking
 
 ### Universal Tracker
+
+_Tracks local player's Tracking Data source or a Bone transform and copies it over to the target transform_
+
+#### Parameters
+
+- **Track Bone**: Switches between tracking a Tracking Data source (Head/Hands) and tracking Bones
+- **Bone**: *Only visible when Track Bone is checked*. Specifies which Bone to track
+- **Tracking Target**: *Only visible when Track Bone is unchecked*. Specifies which Tracking Data target to use
+- **Target Transform**: Transform to copy the tracked Bone / Tracking Data position and rotation to
+- **Track Position**: Specifies whether the position should be copied
+- **Track Rotation**: Specifies whether the rotation should be copied
+- **Tracking Correction**: Allows to apply an extra X/Y/Z rotation to the transform after copying it over
+- **Follow Main Camera**: _For editor use only_. Makes the object follow the main camera, helpful for editor testing
+
+#### Usage / Examples
+
+The basic usage of this component is intended to be things like attaching objects to player's hands, head or both.
+
+***
+
 ### Lerped Follower
+
+_Makes an object follow another object with smooth interpolation_
+
+#### Parameters
+
+- **Source Transform**: The source of position and rotation to copy from
+- **Target Transform**: The target of position and rotation to copy to
+- **Lerp Position**: Specifies whether the position should be interpolated (smoothed) or instant
+- **Lerp Rotation**: Specifies whether the rotation should be interpolated (smoothed) or instant
+- **Lerp Speed**: A speed with which Target will achieve Source's position and rotation
+- **Ignore Rotation**: Specifies whether to copy rotation or completely ignore it
+
+#### Usage / Examples
+
+Generally good feeling lerp value for scene objects seems to be at around 5-15, for player attached object (like with Universal Tracker) higher values are recommended.
+
+Ignore rotation can be used in cases where you want to have the object look at a particular spot or generally not rotate with the Source object. Thins like Rotation / LookAt or Aim constraints come to mind as good combinations.
 
 ## Triggers / Actions
 
 ### Universal Action
+
+_The bread and butter of any world reactivity, allows you to perform various actions in response to an incoming `Trigger` event. Think about it as a VRC SDK2 Triggers Lite_
+
+#### Parameters
+
+- **Active**: Determines if the behaviour is running, since toggling game objects on and off only means they won't run `Update`
+- **Fire After Delay**: _Object must be enabled at all times for this to work_. Specifies whether the triggers should be fired after a delay
+- **Delay Length**: _Only visible when Fire After Delay is checked_. Sets the delay length in seconds
+- **Fire Animation Triggers**: Specifies whether the Animation Triggers should be executed
+- **Animator Triggers List**: A list of Animators and Triggers to fire, you can specify the same Animator multiple times to fire multiple triggers
+- **Fire Udon Events**: Specifies whethere the Udon Events should be sent
+- **Networked**: When checked - Udon Events will be sent to targets set in Network Targets
+- **Network Target**: Specifies who to send the network events to
+- **Udon Events List**: A list of Udon Behaviours and Events to call
+- **Fire Object Toggles**: Specifies whether to Enable/Disable/Toggle objects from the Game Objects List
+- **Game Objects List**: A list of Game Objects to Enable, Disable or Toggle
+- **Fire Audio Events**: Specifies whether to Play the soud clips provided in the Audio List
+- **Audio List**: A list of Audio Sources and Audio Clips to play through them
+
+> Make sure to only use Networked option when executing this trigger locally, e.g. via a UI Button, otherwise you might cause oversync
+
+#### Events
+
+- **Trigger**: Triggers this Universal Action
+- **Activate**: Activates the behaviour so it will react to Trigger events
+- **Deactivate**: Deactivates the behaviour so it will no longer react
+- **Toggle**: Toggles the active state, provided for convinience
+
+
+#### Usage / Examples
+
+Universal Action will probably be the most used behaviour in your world, as its basically a simplified trigger from SDK2. It is not as deep as the original triggers, though, so you are expected to combine it with more specific behaviours from Udon Toolkit or other places to extend its functionality.
+
+This component makes it pretty trivial to do things via UI Buttons simply by calling a `SendCustomEvent` on it with `Trigger` as the event name.
+
+An example of setting up a mirror toggle via UI Button would look like this:
+- Add a VRC Mirror prefab, disable it to save performance by default
+- Add a `Universal Action Controller` to the Mirror object
+- Make sure `Active` is checked, check `Fire Object Toggles`, click on the `Game Objects List` and click `Add Element`
+- Drag your Mirror object into the empty field, select `Toggle` in the dropdown on the right
+- Add a `UI -> Button` to your scene, set the `Render Mode` to `World Space` and scale it way down and place it where you want
+- Add a `Ui Shape` component to the Canvas
+- Change canvas layer to `Default`
+- Click on your Button inside the Canvas and add a new `On Click()` event by clicking the small `+` icon in the bottom right
+- Drag and Drop your Mirror object into the empty field that appeared
+- In the dropdown next to `Runtime Only` select `UdonBehaviour -> SendCustomEvent` (its all the way at the bottom)
+- Type `Trigger` in the text field
+
+You're done! Now you can toggle your mirror via UI button in Udon.
+
+The major thing to note here is to make sure that the component and the game object its on is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
+
+***
+
 ### Secret Actions
 ### Networked Trigger
 ### Area Trigger
@@ -18,4 +117,3 @@
 
 ### Skybox Adjustment
 ### Fog Adjustment
-
