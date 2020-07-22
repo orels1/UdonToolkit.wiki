@@ -212,6 +212,8 @@ This is an almost one to one equivalent of the VRC SDK2 `Interact` trigger. Use 
 
 `Activate`/`Deactivate`/`Toggle` events will also allow you to disable the highlight on the object, if you don't want it to be interactable anymore.
 
+***
+
 ### Object Boundary Trigger
 
 _Sends Events to Udon Behaviours if a target object crosses a particular threshold and disables itself (by default_
@@ -237,4 +239,73 @@ _Sends Events to Udon Behaviours if a target object crosses a particular thresho
 ## Visuals
 
 ### Skybox Adjustment
+
+_Switches skybox materials or smoothly adjusts values of a single skybox material_
+
+#### Parameters
+
+- **Default Skybox**: First skybox material to transition from
+- **Default Floats List**: A list of numeric parameters to transition from
+- **Default Color List**: A list of color parameters to transition from
+- **Default Vector3 List**: A list of Vector3 parameters to transition from
+- **Active Skybox**: _This should be set to the `Default Skybox` material if not using `Instant Transition`. Second skybox material to transition to
+- **Active Floats List**: A list of numeric parameters to transition to
+- **Active Color List**: A list of color parameters to transition to
+- **Active Vector3 List**: A list of Vector3 parameters to transition to
+- **Instant Transition**: Makes the skyboxes switch instantly
+- **Lerp Time**: Defines the time, in seconds, over which the Float/Color/Vector3 values will be transitioned from default values to active and vice-versa
+
+#### Events
+
+- **Trigger**: Performs a transition from default to active. Send it again to transition back
+
+#### Usage / Examples
+
+Main thing to decide on when using this is wether you need to transition instantly or slowly over time. If you want to transition instantly - its very simple
+
+- Prepare 2 skybox materials, plug one into the `Default Skybox` and the other into `Active Skybox`
+- Send a `Trigger` event from one of the Udon Toolkit's many triggers when you want to switch
+- Done
+
+If you want to slowly transition between different settings, e.g. between high exposure and low exposure to imitate the day/night cycle - its a bit of a different setup
+
+- Uncheck the `Instant Transition` checkbox and specify the `Lerp Time` in seconds
+- Expand the `Default Floats List` and click `Add Element`
+- Choose `_Exposure` from the dropdown and set the value you want to transition from (e.g. 1.3)
+- Expand the `Active Floats List` and click `Add Element`
+- Choose `_Exposure` from the dropdown and set the value you want to transition to (e.g. 0.2)
+- Send a `Trigger` event from one of the Udon Toolkit's triggers when you want to start transitioning
+- Done
+
+> As a sidenote - you can make it slowly transition back and forth with by setting `Lerp Time` to some high value, like 600 seconds, and creating a Universal Action trigger that will be delayed by like 605 seconds (just enough for everything to settle down). Then send `Trigger Events` both to the `Skybox Adjustment` and the `Universal Action` and it will make the skybox transition to the dark values over 10 minutes, and then transition back. To loop that - you can make `Universal Action` send `Trigger` event to itself too, so it will constantly call itself every 605 seconds
+
+***
+
 ### Fog Adjustment
+
+_Switches between two different fog settings - instantly, or over time_
+
+#### Parameters
+
+- **Default Fog Color**: First fog color to transition from
+- **Default Fog Density**: _Only visible if the fog mode is not Linear_. First fog density to transition from
+- **Default Fog Start**: _Only visible if the fog mode is Linear_. First fog start range to transition from
+- **Default Fog End**: _Only visible if the fog mode is Linear_. First fog end range to transition from
+- **Active Fog Color**: Second fog color to transition to
+- **Active Fog Density**: _Only visible if the fog mode is not Linear_. Second fog density to transition to
+- **Active Fog Start**: _Only visible if the fog mode is Linear_. Second fog start range to transition to
+- **Active Fog End**: _Only visible if the fog mode is Linear_. Second fog end range to transition to
+- **Fog Fade Time**: Specifies the duration of the transition, 0 to make it instant
+- **Start Active**: Makes it so the fog will start from the active state, so the first transition will be Active to Default, instead of the other way around
+- **Set Initial State**: Applies the Default or Active fog settings, based on whether the `Start Active` checkbox is set
+
+#### Events
+
+- **Activate Fog**: Explicitly transitions from Default to Active state
+- **Deactivate Fog**: Explicitly transitions from Active to Default state
+- **Trigger**: Switches between the two states or starts a smooth transition
+
+#### Usage / Examples
+
+Very similar to [`Skybox Adjustment`](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours/#skybox-adjustment) in terms of functionality.  
+Set the Default and Active setting and then use something like an `Area Trigger` to switch between them when a player enters or exits a particular area.
