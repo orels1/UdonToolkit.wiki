@@ -255,7 +255,7 @@ _Switches skybox materials or smoothly adjusts values of a single skybox materia
 - **Active Color List**: A list of color parameters to transition to
 - **Active Vector3 List**: A list of Vector3 parameters to transition to
 - **Instant Transition**: Makes the skyboxes switch instantly
-- **Lerp Time**: Defines the time, in seconds, over which the Float/Color/Vector3 values will be transitioned from default values to active and vice-versa
+- **Transition Time**: Defines the time, in seconds, over which the Float/Color/Vector3 values will be transitioned from default values to active and vice-versa
 
 #### Events
 
@@ -297,7 +297,7 @@ _Switches between two different fog settings - instantly, or over time_
 - **Active Fog Density**: _Only visible if the fog mode is not Linear_. Second fog density to transition to
 - **Active Fog Start**: _Only visible if the fog mode is Linear_. Second fog start range to transition to
 - **Active Fog End**: _Only visible if the fog mode is Linear_. Second fog end range to transition to
-- **Fog Fade Time**: Specifies the duration of the transition, 0 to make it instant
+- **Fog Transition Time**: Specifies the duration of the transition, 0 to make it instant
 - **Start Active**: Makes it so the fog will start from the active state, so the first transition will be Active to Default, instead of the other way around
 - **Set Initial State**: Applies the Default or Active fog settings, based on whether the `Start Active` checkbox is set
 
