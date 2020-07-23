@@ -30,6 +30,10 @@ If you find that something is broken or works not as you would expect - please p
 
 - Prefabs are fundamentally broken in Udon as of July 2020. Toolkit will show a warning if you will try to use a prefab, it is **highly recommended** to unpack the prefab before editing anything, as values can just reset to whatever they were before when entering play mode
 
+## UI System
+
+UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built using Unity's Custom Property Drawers and Attributes that allows you to quickly create user friendly UI. It also manages all of the data syncing behind the scenes. You can [read more here](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own).
+
 ## Thanks
 
 - To VRC Team for making Udon which actually made me learn C# and Unity Editor Tools development
