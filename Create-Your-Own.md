@@ -28,3 +28,29 @@ public float userFriendlyNameHere;
 
 - And you're done! Now its time to add all the different variables and utilize [attributes](https://github.com/orels1/UdonToolkit/wiki/Attributes) provided by UdonToolkit to make your UI shine.
 - You can also use any of Unity's built-in attributes with `[UdonPublic]`, altho not everything is compatible with some of the more complex ones in the Toolkit, so just experiment and see what works! And if something breaks in the process - [feel free to submit an issue](https://github.com/orels1/UdonToolkit/issues/new) ;)
+
+## UTController class
+
+`UTController` provides some extra things apart from just syncing variables marked as `[UdonPublic]`. It stores a reference to the currently attached UdonBehaviour in the variable called `uB` so you can use it in your code, e.g. to make a button that sends a custom event in playmode.
+
+```cs
+[Button("Activate")]
+public void Activate() {
+  if (uB == nul) return;
+  uB.SendCustomEvent("Activate");
+}
+```
+
+Another thing that might be useful when creating your own UIs is the `SetupController` override. This method is called every time before the main UI render so you can use it to check the current variables and maybe perform some actions based on that.
+
+```cs
+[HideInInspector] public bool isLinear;
+
+// Udon Toolkit uses this in FogAdjustmentController to read the current fog mode and set an internal bool to display controls for the relevant fog type
+public override void SetupController() {
+  isLinear = RenderSettings.fogMode == FogMode.Linear;
+}
+
+// Now we can use this value in [HideIf]
+[HideIf("@isLinear")][UdonPublic] public float activeFogDensity;
+```
