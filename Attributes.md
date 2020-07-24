@@ -447,9 +447,98 @@ public string behaviourPopupVar;
 ***
 
 ### Toggle   
+
+`[Toggle([string label])]`
+
+Toggle-type button for boolean fields.
+
+Combines well with things like [`[HideIf]` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#hideif) to toggle parts of the UI on and off to hide things that are unused in a particular toggle state.
+
+```cs
+// Use the variable name as the toggle label
+[Toggle] [UdonPublic]
+public bool addSFX;
+
+// Combine with [HideIf] to hide a variable that is irrelevant if the toggle is `false`
+[HideIf("@!addSFX")] [Udon Public]
+public float someThirdVar;
+
+// Use a custom toggle label
+[Toggle("Custom Label")] [UdonPublic]
+public bool extraToggle;
+```
+
+![](https://cdn.vrchat.sh/ut/Toggle.png)
+
+***
+
 ### UdonPublic  
+
+`[UdonPublic([string customVarName])]`
+
+Specifies that the variable should be synced into the actual Udon Behaviour variables.
+
+You can provide a `customVarName` as an argument if you want to use different variable names in the Udon Behaviour and in its controller. That might be useful if you already have a written behaviour but you want better / more readable names in the inspector without refactoring the original code.
+
+```cs
+// In MyBehaviourController.cs
+[UdonPublic] public bool active = true;
+
+// Pass a custom variable name
+[UdonPublic("crypticVar")] public float readableVariableName;
+
+...
+
+// In MyBehaviour.cs
+public bool active = true;
+
+// This will get its value from `readableVariableName`
+public float crypticVar;
+```
+
 ### UTEditor  
+
+`[UTEditor]`
+
+A helper attribute that allows to utilize the properties provided by UdonToolkit without syncing them to Udon Behaviour but with all the UI benefits. Use it same way you would use `[UdonPublic]`.
+
+Has no visual effects by itself.
+
+```cs
+// This will display a section header despite not using `[UdonPublic]` and thus not syncing into Udon Behaviour
+[SectionHeader("General")] [UTEditor]
+public bool active = true;
+```
 
 ## Method Attributes
 
+These attributes are meant to be added to your public methods and are handled separately. The UI for these is rendered after the main inspector is done, so they will always be at the bottom.
+
 ### Button
+
+`[Button(string text)]`
+
+Displays a button that calls the specified method, useful for in-editor testing.
+
+The main usecase here is to expose your custom events as buttons in the inspector or provide some extra functionality to speed up iteration process.
+
+Currently these buttons are disabled unless you enter playmode.
+
+```cs
+// Creates and Interact button to trigger the builtin Udon Interact event
+[Button("Interact")]
+public void Interact() {
+  // UTController base class stores the currently attached UdonBehaviour here
+  if (uB == null) return;
+  uB.Interact();
+}
+
+// Creates a button that will send a custom event to your behaviour on click
+[Button("Activate")]
+public void Activate() {
+  if (uB == nul) return;
+  uB.SendCustomEvent("Activate");
+}
+```
+
+![](https://cdn.vrchat.sh/ut/Button.png)
