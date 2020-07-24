@@ -16,7 +16,7 @@ Shows `<NameOfControllerClass>` with `Controller` part stripped by default, e.g.
 public class MyBehaviourController : UTController {}
 ```
 
-
+![s](https://cdn.vrchat.sh/ut/Custom%20Name.png)
 
 ***
 
@@ -495,6 +495,8 @@ public bool active = true;
 // This will get its value from `readableVariableName`
 public float crypticVar;
 ```
+
+***
 
 ### UTEditor  
 
