@@ -307,6 +307,67 @@ public int varD;
 ***
 
 ### ListView  
+
+`[ListView(string name, [string addMethodName], [string addButtonText])]`
+
+Combines two arrays into a connected list of elements.
+
+This is a cornerstone attribute of UdonToolkit. Due to dictionaries not being exposed in Udon we have to split things into separate arrays which makes navigating logically connected pieces of data very annoying, as well as forcing you to manually keep track of having enough elements in both arrays.
+
+ListView covers that use case and provides some extras when combined with the [Popup attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#popup).
+
+```cs
+[ListView("Udon Events List")] [UdonPublic]
+public UdonBehaviour[] udonTargets;
+
+[ListView("Udon Events List")] [UdonPublic]
+public string[] udonEvents;
+```
+
+![](https://cdn.vrchat.sh/ut/List%20View%20Basic.png)
+
+You can provide a custom add method to have full control on how the arrays are populated. It is also a good way to create something in the scene, like an instance of a prefab or a basic GameObject and set it as the list value at the same time.
+
+```cs
+// You can also customize the add button text via an extra argument
+[ListView("Udon Events List", "AddEvent", "Add new Event")] [UdonPublic]
+public UdonBehaviour[] udonTargets;
+
+[ListView("Udon Events List")] [UdonPublic]
+public string[] udonEvents;
+
+// The addition is fully relegated to your custom method, you can do whatevery you find suitable in here
+public void AddEvent() {
+  var newTargets = udonTargets.ToList();
+  newTargets.Add(null);
+  udonTargets = newTargets.ToArray();
+
+  var newEvents = events.ToList();
+  newEvents.Add($"NewEvent_{events.Length}");
+  events = newEvents.ToArray();
+}
+```
+
+![](https://cdn.vrchat.sh/ut/List%20View%20Custom.png)
+
+Combining it with a `[Popup]` attribute is the way this is used the most across Udon Toolkit's behaviours. Creating list of Udon events and Animator triggers becomes a matter of a single line of code that handles everything behind the scenes.
+
+```cs
+[ListView("Udon Events List")] [UdonPublic]
+public UdonBehaviour[] udonTargets;
+
+// You can combine many attributes together, here we use `Popup` to automatically populate the events list for us
+[ListView("Udon Events List")]
+[Popup(PopupAttribute.PopupSource.UdonBehaviour, "@udonTargets", true)]
+public string[] udonEvents;
+```
+
+![](https://cdn.vrchat.sh/ut/List%20View%20Popup.png)
+
+You can read more about `[Popup]` and how it can be populated [right here](https://github.com/orels1/UdonToolkit/wiki/Attributes#popup)
+
+***
+
 ### RangeSlider  
 ### Popup  
 ### Toggle   
