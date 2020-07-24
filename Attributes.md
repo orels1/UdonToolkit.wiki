@@ -176,7 +176,98 @@ public bool HideExtras() {
 ***
 
 ### HideLabel  
+
+`[HideLabel]`
+
+Simply hides the field label and draws the value field only. Helpful in combinations with things like `Horizontal` attribute
+
+```cs
+// Will show the checkbox only
+[HideLabel] [UdonPublic]
+public bool active;
+```
+
+***
+
 ### OnValueChanged  
+
+`[OnValueChanged(string methodName)]`
+
+Calls provided method when the value of the variable changes so you can react to it in the UI.  
+Has some special behaviour when used together with [ListView](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview).
+
+For regular fields the method signature should look like `public void MethodName(object value)`
+
+```cs
+// Will call the provided method with the fresh value every time it changes
+[OnValueChanged("ToggleLights")] [UdonPublic]
+public bool lightsActive;
+
+// Incoming value will be the new value, while the current variable will not be updated yet. This allows you to compare old and new values.
+public void ToggleLights(object value) {
+  // cast to the expected type first
+  var val = (bool) value;
+  if (value) {
+    // do something here
+  } else {
+    // do something here
+  }
+}
+```
+
+For array type fields the method signature is `public void MethodName(object value, int index)`
+
+```cs
+[OnValueChanged("HandleArrayChange")] [UdonPublic]
+public string[] namesList;
+
+public void HandleArrayChange(object value, int index) {
+  // if value is `null` - the value at `index` was removed
+  if (value == null) {
+    // handle removal
+    return;
+  }
+  // if `index` is out of range of the current array - a new value was added
+  if (index == namesList.length) {
+    // handle addition of new value
+    return;
+  }
+  // handle change of an existing value
+}
+```
+
+When used with `ListView` the method signature should be different: `public void MethodName(object lValue, object rValue, int index)`, where `lValue` and `rValue` represent the left and right variable of the list view at the changed index.
+
+You only need to attach `[OnValueChanged]` to the first instante of a particular `ListView`.
+
+```cs
+[OnValueChanged("HandleChange")
+[ListView("Events List")][UdonPublic]
+public UdonBehaviour[] udonTargets;
+
+[ListView("Events List")][UdonPublic]
+public string[] udonEvents;
+
+// Handle a change of row values
+public void HandleChange(object lValue, object rValue, int index) {
+  // when the value is removed - both will be null
+  if (lValue == null && rValue == null) {
+    // handle the removal of a row at `index` here
+    return;
+  }
+  // when the value is added - `index` will be out of range of the current list
+  if (index == udonTargets.Length) {
+    // handle addition of new row
+    return;
+  }
+  var lCasted = (UdonBehaviour) lValue;
+  var rCasted = (string) rValue;
+  // handle change of an existing values
+}
+```
+
+***
+
 ### ListView  
 ### Horizontal  
 ### RangeSlider  
