@@ -203,7 +203,8 @@ For regular fields the method signature should look like `public void MethodName
 [OnValueChanged("ToggleLights")] [UdonPublic]
 public bool lightsActive;
 
-// Incoming value will be the new value, while the current variable will not be updated yet. This allows you to compare old and new values.
+// Incoming value will be the new value, while the current variable will not be updated yet.
+// This allows you to compare old and new values.
 public void ToggleLights(object value) {
   // cast to the expected type first
   var val = (bool) value;
