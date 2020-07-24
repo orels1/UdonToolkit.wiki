@@ -16,7 +16,7 @@ Shows `<NameOfControllerClass>` with `Controller` part stripped by default, e.g.
 public class MyBehaviourController : UTController {}
 ```
 
-![](https://cdn.vrchat.sh/ut/Custom%20Name.png)
+![s](https://cdn.vrchat.sh/ut/Custom%20Name.png)
 
 ***
 
@@ -32,7 +32,7 @@ Usually used to describe the purpose of the behaviour if it is not obvious, or t
 public class MyBehaviourController : UTController {}
 ```
 
-![](https://cdn.vrchat.sh/ut/Help%20Message.png)
+![s](https://cdn.vrchat.sh/ut/Help%20Message.png)
 
 ***
 
@@ -105,7 +105,7 @@ Displays a visual separator box with some text
 public Transform sourceTransform;
 ```
 
-![](https://cdn.vrchat.sh/ut/Section%20Header.png)
+![s](https://cdn.vrchat.sh/ut/Section%20Header.png)
 
 ***
 
@@ -141,7 +141,7 @@ public bool ShowIgnoreHelp() {
 }
 ```
 
-![](https://cdn.vrchat.sh/ut/Help%20Box.png)
+![s](https://cdn.vrchat.sh/ut/Help%20Box.png)
 
 ***
 
@@ -303,7 +303,7 @@ public int varC;
 public int varD;
 ```
 
-![](https://cdn.vrchat.sh/ut/Horizontal%20Group.png)
+![s](https://cdn.vrchat.sh/ut/Horizontal%20Group.png)
 
 ***
 
@@ -325,7 +325,7 @@ public UdonBehaviour[] udonTargets;
 public string[] udonEvents;
 ```
 
-![](https://cdn.vrchat.sh/ut/List%20View%20Basic.png)
+![s](https://cdn.vrchat.sh/ut/List%20View%20Basic.png)
 
 You can provide a custom add method to have full control on how the arrays are populated. It is also a good way to create something in the scene, like an instance of a prefab or a basic GameObject and set it as the list value at the same time.
 
@@ -352,7 +352,7 @@ public void AddEvent() {
 }
 ```
 
-![](https://cdn.vrchat.sh/ut/List%20View%20Custom.png)
+![s](https://cdn.vrchat.sh/ut/List%20View%20Custom.png)
 
 Combining it with a `[Popup]` attribute is the way this is used the most across Udon Toolkit's behaviours. Creating list of Udon events and Animator triggers becomes a matter of a single line of code that handles everything behind the scenes.
 
@@ -366,7 +366,7 @@ public UdonBehaviour[] udonTargets;
 public string[] udonEvents;
 ```
 
-![](https://cdn.vrchat.sh/ut/List%20View%20Popup.png)
+![s](https://cdn.vrchat.sh/ut/List%20View%20Popup.png)
 
 You can read more about `[Popup]` and how it can be populated [right here](https://github.com/orels1/UdonToolkit/wiki/Attributes#popup)
 
@@ -387,7 +387,7 @@ public float floatValue;
 public int intValue;
 ```
 
-![](https://storage.googleapis.com/cdn.vrchat.sh/ut/Range%20Slider.png)
+![s](https://storage.googleapis.com/cdn.vrchat.sh/ut/Range%20Slider.png)
 
 ***
 
@@ -415,7 +415,7 @@ public string[] GetOptions() {
 }
 ```
 
-![](https://cdn.vrchat.sh/ut/Popup%20Basic.png)
+![s](https://cdn.vrchat.sh/ut/Popup%20Basic.png)
 
 `[Popup(PopupSource sourceType, string methodName, [bool hideLabel])]`
 
@@ -442,7 +442,7 @@ public UdonBehaviour behaviour;
 public string behaviourPopupVar;
 ```
 
-![](https://cdn.vrchat.sh/ut/Popup%20Custom%20Source.png)
+![s](https://cdn.vrchat.sh/ut/Popup%20Custom%20Source.png)
 
 ***
 
@@ -468,7 +468,7 @@ public float someThirdVar;
 public bool extraToggle;
 ```
 
-![](https://cdn.vrchat.sh/ut/Toggle.png)
+![s](https://cdn.vrchat.sh/ut/Toggle.png)
 
 ***
 
@@ -541,4 +541,4 @@ public void Activate() {
 }
 ```
 
-![](https://cdn.vrchat.sh/ut/Button.png)
+![s](https://cdn.vrchat.sh/ut/Button.png)
