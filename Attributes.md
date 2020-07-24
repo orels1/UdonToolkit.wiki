@@ -16,7 +16,7 @@ Shows `<NameOfControllerClass>` with `Controller` part stripped by default, e.g.
 public class MyBehaviourController : UTController {}
 ```
 
-![s](https://cdn.vrchat.sh/ut/Custom%20Name.png)
+
 
 ***
 
