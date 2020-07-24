@@ -55,6 +55,16 @@ These attributes are meant to go on public fields of your Controller. They serve
 
 **Note**: these attributes use a property modifier approach, as unity doesn't allow to stack multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UdonPublic]` attribute or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
 
+Many of them can be combined together to form more elaborate UI systems, so something like this is completely normal
+
+```cs
+[OnValueChanged("HandleChange"]
+[HelpBox("Value cannot be negative", "CheckValueValidity")]
+[HideIf("@!transition")]
+[HideLabel] [UdonPublic]
+public float duration;
+```
+
 ### Common Parameters
 
 Some attributes share parameter names. One of such parameters is `methodName`. In most cases you will be able to pass either a method or a variable name to it (where it makes sense, there are exceptions and they are mentioned separately).
@@ -269,8 +279,34 @@ public void HandleChange(object lValue, object rValue, int index) {
 
 ***
 
-### ListView  
 ### Horizontal  
+
+`[Horizontal(string groupName)]`
+
+Combines two fields into a horizontal group based on the provided name.  
+You can define variables in any order, they can even have other variables between them. The fetching is done purely by the group name.
+
+```cs
+// Only 2 variables per group are supported at this time
+[Horizontal("Group")] [UdonPublic]
+public GameObject varA;
+
+[Horizontal("Group")] [UdonPublic]
+public string varB;
+
+// You can have many groups in a controller
+[Horizontal("OtherGroup")] [Udon Public]
+public int varC;
+
+[Horizontal("OtherGroup")] [Udon Public]
+public int varD;
+```
+
+![](https://cdn.vrchat.sh/ut/Horizontal%20Group.png)
+
+***
+
+### ListView  
 ### RangeSlider  
 ### Popup  
 ### Toggle   
