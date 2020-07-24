@@ -287,11 +287,12 @@ Combines two fields into a horizontal group based on the provided name.
 You can define variables in any order, they can even have other variables between them. The fetching is done purely by the group name.
 
 ```cs
-// Only 2 variables per group are supported at this time
-[Horizontal("Group")] [UdonPublic]
+// When using object types its pretty common to use a `[HideLabel]` attribute to make the UI cleaner
+[Horizontal("Group")] [HideLabel] [UdonPublic]
 public GameObject varA;
 
-[Horizontal("Group")] [UdonPublic]
+// Only 2 variables per group are supported at this time
+[Horizontal("Group")] [HideLabel] [UdonPublic]
 public string varB;
 
 // You can have many groups in a controller
@@ -328,11 +329,14 @@ public string[] udonEvents;
 
 You can provide a custom add method to have full control on how the arrays are populated. It is also a good way to create something in the scene, like an instance of a prefab or a basic GameObject and set it as the list value at the same time.
 
+You only need to configure the extra parameters in the first instance of `ListView` for a particular group.
+
 ```cs
 // You can also customize the add button text via an extra argument
 [ListView("Udon Events List", "AddEvent", "Add new Event")] [UdonPublic]
 public UdonBehaviour[] udonTargets;
 
+// No need to define extra configuration here, the first instance of `ListView` for that group name is going to be used
 [ListView("Udon Events List")] [UdonPublic]
 public string[] udonEvents;
 
@@ -369,7 +373,79 @@ You can read more about `[Popup]` and how it can be populated [right here](https
 ***
 
 ### RangeSlider  
+
+`[RangeSlider(float min, float max)]`
+
+Provides a slider to control the value in a predefined range, supports both floats and ints.
+
+```cs
+[RangeSlider(1, 10)] [UdonPublic]
+public float floatValue;
+
+// If the value is int - slider will auto snap to only int values
+[RangeSlider(3, 20)] [UdonPublic]
+public int intValue;
+```
+
+![](https://storage.googleapis.com/cdn.vrchat.sh/ut/Range%20Slider.png)
+
+***
+
 ### Popup  
+
+`[Popup(string methodName)]`  
+
+Shows a popup with options to choose from and support for multiple sources of data. Only supported on string variable types at this time.
+
+You can provide a method or a variable to populate the popup options list. See [Common Parameters](https://github.com/orels1/UdonToolkit/wiki/Attributes#common-parameters) for more info.
+
+```cs
+// Use a variable to populate the popup options
+[SectionHeader("Popups")] [Popup("@popupOptions")] [UdonPublic]
+public string popupVar;
+
+[NonSerialized] public string[] popupOptions = {"foo", "bar", "fizz", "buzz"};
+
+// You can also use a method to calculate options dynamically
+[SectionHeader("Popups")] [Popup("GetOptions")] [UdonPublic]
+public string popupVar;
+
+public string[] GetOptions() {
+  return new [] { "foo", "bar", "fizz", "buzz" };
+}
+```
+
+![](https://cdn.vrchat.sh/ut/Popup%20Basic.png)
+
+`[Popup(PopupSource sourceType, string methodName, [bool hideLabel])]`
+
+By providing an explicit `sourceType` other than `Method` you can use the built-in Toolkit's ability to fetch a list of Animator Triggers or Udon Behaviour Custom Events. If there are no triggers or events available - the UI will inform you about it.
+
+There are plans to add moure sources in the future, like Material properties and other native elements.
+
+You can combine this with [`[ListView]` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview) to achieve dictionary-style results for Udon Behaviours.
+
+```cs
+// We use `[Horizontal]` to visually connect the source and the popup
+[Horizontal("AnimationTrigger")] [HideLabel] [UdonPublic]
+public Animator animator;
+
+// Using an Animator source type to auto fetch Triggers from the `animator` variable
+[Horizontal("AnimationTrigger")] [Popup(PopupAttribute.PopupSource.Animator, "@animator", true)]
+public string somePopupVar;
+
+[Horizontal("BehaviourTrigger")] [HideLabel] [UdonPublic]
+public UdonBehaviour behaviour;
+
+// Using an UdonBehaviour source type to auto fetch Custom Events from the `behaviour` variable
+[Horizontal("BehaviourTrigger")] [Popup(PopupAttribute.PopupSource.UdonBehaviour, "@behaviour", true)]
+public string behaviourPopupVar;
+```
+
+![](https://cdn.vrchat.sh/ut/Popup%20Custom%20Source.png)
+
+***
+
 ### Toggle   
 ### UdonPublic  
 ### UTEditor  
