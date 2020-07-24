@@ -103,7 +103,7 @@ public Transform sourceTransform;
 
 `[HelpBox(string message, [string methodName])]`
 
-Displays a box with a help message. You can provide a boolean method or a variable name to it that would be used to determine whether the message should be shown. 
+Displays a box with a help message. You can conditionally hide and show the box based on a method or variable. See [Common Parameters](https://github.com/orels1/UdonToolkit/wiki/Attributes#common-parameters) for more info.
 
 ```cs
 // Always visible
@@ -136,6 +136,45 @@ public bool ShowIgnoreHelp() {
 ***
 
 ### HideIf  
+
+[HideIf(string methodName)]
+
+Hides the field based on the provided method or variable. See [Common Parameters](https://github.com/orels1/UdonToolkit/wiki/Attributes#common-parameters) for more info.
+
+```cs
+public bool enableEffects = true;
+
+// Hides the field if `enableEffects` is unchecked
+[HideIf("@!enableEffects")]
+[UdonPublic]
+public float effectsDuration;
+
+public bool skipTransition;
+
+// Hides the field if `skipTransition` is checked
+[HideIf("This option disables rotation transfer", "@skipTransition")]
+[UdonPublic]
+public float transitionDuration;
+
+// Hides the fields if the provided method returns true
+public bool enableEffects;
+public float effectsDuration;
+
+[HideIf("HideExtras")]
+[UdonPublic]
+public bool extraOption1;
+
+[HideIf("HideExtras")]
+[UdonPublic]
+public bool extraOption2;
+
+public bool HideExtras() {
+  return enableEffects && effectsDuration > 0;
+}
+```
+
+***
+
 ### HideLabel  
 ### OnValueChanged  
 ### ListView  
