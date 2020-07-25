@@ -217,7 +217,7 @@ public bool lightsActive;
 // This allows you to compare old and new values.
 public void ToggleLights(object value) {
   // cast to the expected type first
-  var val = (bool) value;
+  var val = ((SerializedProperty) value)?.boolValue;
   if (value) {
     // do something here
   } else {
@@ -271,8 +271,8 @@ public void HandleChange(object lValue, object rValue, int index) {
     // handle addition of new row
     return;
   }
-  var lCasted = (UdonBehaviour) lValue;
-  var rCasted = (string) rValue;
+  var lCasted = (UdonBehaviour) ((SerializedProperty) lValue)?.objectReferenceValue;
+  var rCasted = ((SerializedProperty) rValue)?.stringValue;
   // handle change of an existing values
 }
 ```
