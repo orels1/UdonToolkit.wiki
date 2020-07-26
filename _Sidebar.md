@@ -18,6 +18,10 @@ A collection of small, general / single purpose built behaviours
 [Fog Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#fog-adjustment)  
 [UI Readout](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#ui-readout)  
 
+## [Guides](https://github.com/orels1/UdonToolkit/wiki/Guides)
+
+Examples of Udon Toolkit usage for real-world scenarios
+
 ## [Create Your Own](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own)
 
 Create custom behaviour UIs for your own code
@@ -53,7 +57,3 @@ A collection of attributes to create custom UIs for your own behaviours
 ### Method Attributes
 
 [Button](https://github.com/orels1/UdonToolkit/wiki/Attributes#button)  
-
-## [Guides](https://github.com/orels1/UdonToolkit/wiki/Guides)
-
-Examples of Udon Toolkit usage for real-world scenarios
