@@ -20,6 +20,8 @@ Most of the time you would add a bunch of `Universal Action` behaviours to the s
 
 _Tracks local player's Tracking Data source or a Bone transform and copies it over to the target transform_
 
+![](https://cdn.vrchat.sh/ut/ub/universal_tracker.png)
+
 #### Parameters
 
 - **Track Bone**: Switches between tracking a Tracking Data source (Head/Hands) and tracking Bones
@@ -41,6 +43,8 @@ The basic usage of this component is intended to be things like attaching object
 
 _Makes an object follow another object with smooth interpolation_
 
+![](https://cdn.vrchat.sh/ut/ub/lerped_follower.png)
+
 #### Parameters
 
 - **Source Transform**: The source of position and rotation to copy from
@@ -61,6 +65,8 @@ Ignore rotation can be used in cases where you want to have the object look at a
 ### Universal Action
 
 _The bread and butter of any world reactivity, allows you to perform various actions in response to an incoming `Trigger` event. Think about it as a VRC SDK2 Triggers Lite_
+
+![Empty Action](https://cdn.vrchat.sh/ut/ub/universal_action_basic.png)
 
 #### Parameters
 
@@ -99,6 +105,9 @@ An example of setting up a mirror toggle via UI Button would look like this:
 - Add a `Universal Action Controller` to the Mirror object
 - Make sure `Active` is checked, check `Fire Object Toggles`, click on the `Game Objects List` and click `Add Element`
 - Drag your Mirror object into the empty field, select `Toggle` in the dropdown on the right
+
+![](https://cdn.vrchat.sh/ut/ub/universal_action_mirror_toggler.png)
+
 - Add a `UI -> Button` to your scene, set the `Render Mode` to `World Space` and scale it way down and place it where you want
 - Add a `Ui Shape` component to the Canvas
 - Change canvas layer to `Default`
@@ -106,6 +115,8 @@ An example of setting up a mirror toggle via UI Button would look like this:
 - Drag and Drop your Mirror object into the empty field that appeared
 - In the dropdown next to `Runtime Only` select `UdonBehaviour -> SendCustomEvent` (its all the way at the bottom)
 - Type `Trigger` in the text field
+
+![](https://cdn.vrchat.sh/ut/ub/universal_action_ui_button.png)
 
 You're done! Now you can toggle your mirror via UI button in Udon.
 
