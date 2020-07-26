@@ -53,3 +53,7 @@ A collection of attributes to create custom UIs for your own behaviours
 ### Method Attributes
 
 [Button](https://github.com/orels1/UdonToolkit/wiki/Attributes#button)  
+
+## [Guides](https://github.com/orels1/UdonToolkit/wiki/Guides)
+
+Examples of Udon Toolkit usage for real-world scenarios
