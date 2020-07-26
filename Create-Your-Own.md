@@ -2,6 +2,8 @@ UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built
 
 ## Creating a custom controller
 
+> If you already have an existing behaviour - check out the [Controller Generator]() to scaffold the basic setup automatically!
+
 Creating a custom controller for your Udon Behaviour goes as follows
 
 - Prepare a new GameObject with an UdonBehaviour you want to control
@@ -56,3 +58,6 @@ public override void SetupController() {
 // Now we can use this value in [HideIf]
 [HideIf("@isLinear")][UdonPublic] public float activeFogDensity;
 ```
+
+## Controller Generator
+
