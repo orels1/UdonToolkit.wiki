@@ -22,7 +22,8 @@ A collection of small, general / single purpose built behaviours
 
 Create custom behaviour UIs for your own code
 
-[UTController class](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#utcontroller-class)
+[UTController class](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#utcontroller-class)  
+[Controller Generator](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#controller-generator)  
 
 ## [Attributes](https://github.com/orels1/UdonToolkit/wiki/Attributes)
 
