@@ -2,7 +2,7 @@ UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built
 
 ## Creating a custom controller
 
-> If you already have an existing behaviour - check out the [Controller Generator]() to scaffold the basic setup automatically!
+> If you already have an existing behaviour - check out the [Controller Generator](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#controller-generator) to scaffold the basic setup automatically.
 
 Creating a custom controller for your Udon Behaviour goes as follows
 
@@ -61,3 +61,23 @@ public override void SetupController() {
 
 ## Controller Generator
 
+A built-in Udon Toolkit tool to automatically scaffold a controller from a source Udon Program Asset (Udon Graph / Assembly / UdonSharp).
+
+![](https://cdn.vrchat.sh/ut/cg/controller_generator_base.png)
+
+Follow these steps to generate a basic controller
+
+- In the Unity top bar click `Window` -> `UdonToolkit` -> `Controller Generator`
+- That will open a generator window which will always stay on top until you close it
+- Drag your program source into the `Source` field
+- That will populate the basic info for you based on the source name
+- Change the `Controller Name` and `Controller Filename` if you want
+- Click `Generate`
+- This will create a new `cs` file in `Assets/UTControllers` folder
+
+![](https://cdn.vrchat.sh/ut/cg/controller_generator_success.png)
+
+- After unity finishes the compilation process - navigate to the folder and drag the created file onto your Game Object
+- The generated UI should now appear
+
+![](https://cdn.vrchat.sh/ut/cg/controller_generator_example.png)
