@@ -2,6 +2,8 @@
 
 Before using any of these behaviours, check the [general usage guide](https://github.com/orels1/UdonToolkit/wiki).
 
+After that you might want to take a look at the [Guides section](https://github.com/orels1/UdonToolkit/wiki/Guides) that covers some real-world usage examples.
+
 ### How to read the docs
 
 - **Parameters** list describes all the public variables and settings exposed to you, some of them are UI only, so if you're planning to modify them via other udon behaviours - make sure to check the actual `UdonBehaviour` component on the same object.
@@ -100,25 +102,7 @@ Universal Action will probably be the most used behaviour in your world, as its 
 
 This component makes it pretty trivial to do things via UI Buttons simply by calling a `SendCustomEvent` on it with `Trigger` as the event name.
 
-An example of setting up a mirror toggle via UI Button would look like this:
-- Add a VRC Mirror prefab, disable it to save performance by default
-- Add a `Universal Action Controller` to the Mirror object
-- Make sure `Active` is checked, check `Fire Object Toggles`, click on the `Game Objects List` and click `Add Element`
-- Drag your Mirror object into the empty field, select `Toggle` in the dropdown on the right
-
-![](https://cdn.vrchat.sh/ut/ub/universal_action_mirror_toggler.png)
-
-- Add a `UI -> Button` to your scene, set the `Render Mode` to `World Space` and scale it way down and place it where you want
-- Add a `Ui Shape` component to the Canvas
-- Change canvas layer to `Default`
-- Click on your Button inside the Canvas and add a new `On Click()` event by clicking the small `+` icon in the bottom right
-- Drag and Drop your Mirror object into the empty field that appeared
-- In the dropdown next to `Runtime Only` select `UdonBehaviour -> SendCustomEvent` (its all the way at the bottom)
-- Type `Trigger` in the text field
-
-![](https://cdn.vrchat.sh/ut/ub/universal_action_ui_button.png)
-
-You're done! Now you can toggle your mirror via UI button in Udon.
+You can check out a guide on setting up a basic mirror [right here](https://github.com/orels1/UdonToolkit/wiki/Guides#mirror-toggle) which should provide a good example of Universal Action usage.
 
 The major thing to note here is to make sure that the component and the game object its on is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
 
@@ -127,6 +111,8 @@ The major thing to note here is to make sure that the component and the game obj
 ### Secret Actions
 
 _Sends events to udon behaviours based on the player's name_
+
+![](https://storage.googleapis.com/cdn.vrchat.sh/ut/ub/secret_actions.png)
 
 #### Parameters
 
