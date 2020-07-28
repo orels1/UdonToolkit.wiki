@@ -137,6 +137,8 @@ If sending events once isn't enough - you can use the `Trigger` event to fire it
 
 _A "proxy" of sorts that expects a "Trigger" event and sends Networked events to specified behaviours_
 
+![](https://cdn.vrchat.sh/ut/ub/networked_trigger.png)
+
 #### Parameters
 
 - **Event Target**: Specifies who to send the events to
@@ -157,6 +159,8 @@ You can achieve the same things by using Universal Action and checking the `Netw
 ### Area Trigger
 
 _Sends events to other behaviours when an object enters and exits a trigger collider_
+
+![](https://cdn.vrchat.sh/ut/ub/area_trigger_base.png)
 
 #### Parameters
 
@@ -189,6 +193,8 @@ The UI will try to guide you around the main pitfalls, but in short - you should
 
 _Makes something react to player interaction, VRC SDK2-style_
 
+![](https://cdn.vrchat.sh/ut/ub/interact_trigger.png)
+
 #### Parameters
 
 - **Active**: Specifies whether the object from being interactible
@@ -215,7 +221,9 @@ This is an almost one to one equivalent of the VRC SDK2 `Interact` trigger. Use 
 
 ### Object Boundary Trigger
 
-_Sends Events to Udon Behaviours if a target object crosses a particular threshold and disables itself (by default_
+_Sends Events to Udon Behaviours if a target object crosses a particular threshold and disables itself (by default)_
+
+![](https://cdn.vrchat.sh/ut/ub/object_boundary_base.png)
 
 #### Parameters
 
@@ -234,6 +242,14 @@ _Sends Events to Udon Behaviours if a target object crosses a particular thresho
 - **Activate**: Activates the behaviour so it will start checking the boundaries
 - **Deactivate**: Deactivates the behaviour so it will no perform any checks
 - **Toggle**: Toggles the active state, provided for convinience
+
+#### Usage / Examples
+
+While this might seem confusing at first, the gist of this one is to trigger something when object's position exceeds one of the limits. A good example of it would be using a player head tracker and making it so if the tracker's Y position is below your water level in the map - you enable special fog settings or something like that.
+
+By default the trigger will only run once and disable itself, otherwise it will start triggering things every frame which is not perfect. You can enable it again by sending an `Activate` even to it.
+
+Altho often you might want to trigger things when the object crosses the limit in either direction. Like turning the fog on and off in the example above. In that case you would want to use the `Cross Mode` option that will trigger every time the limits are crossed.
 
 ## Visuals
 
