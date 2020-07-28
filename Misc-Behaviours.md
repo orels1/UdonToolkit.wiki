@@ -16,6 +16,8 @@ You can generally split the things below into `Triggers` and `Actions` (plus som
 
 Most of the time you would add a bunch of `Universal Action` behaviours to the scene and then trigger them from all the different trigger behaviours listed on this page. But this system can also easily interact with other things in your world outside of Udon Toolkit! So don't feel limited by the `Universal Action` and use the `Udon Events` list with other behaviours to mix and match stuff.
 
+> Check out the inclded Demo scene for refernce usage!
+
 ## Movement / Tracking
 
 ### Universal Tracker
@@ -249,13 +251,15 @@ While this might seem confusing at first, the gist of this one is to trigger som
 
 By default the trigger will only run once and disable itself, otherwise it will start triggering things every frame which is not perfect. You can enable it again by sending an `Activate` even to it.
 
-Altho often you might want to trigger things when the object crosses the limit in either direction. Like turning the fog on and off in the example above. In that case you would want to use the `Cross Mode` option that will trigger every time the limits are crossed.
+Although often you might want to trigger things when the object crosses the limit in either direction. Like turning the fog on and off in the example above. In that case you would want to use the `Cross Mode` option that will trigger once every time the limits are crossed.
 
 ## Visuals
 
 ### Skybox Adjustment
 
 _Switches skybox materials or smoothly adjusts values of a single skybox material_
+
+![](https://cdn.vrchat.sh/ut/ub/skybox_adjustment_base.png)
 
 #### Parameters
 
@@ -300,6 +304,8 @@ If you want to slowly transition between different settings, e.g. between high e
 
 _Switches between two different fog settings - instantly, or over time_
 
+![](https://cdn.vrchat.sh/ut/ub/fog_adjustment_base.png)
+
 #### Parameters
 
 - **Default Fog Color**: First fog color to transition from
@@ -332,6 +338,8 @@ Set the Default and Active setting and then use something like an `Area Trigger`
 ### UI Readout
 
 _Takes compatible variable values from one Udon Behaviour and displays them in UI Text or UI Slider elements, with formatting support_
+
+![](https://cdn.vrchat.sh/ut/ub/ui_readout_base.png)
 
 #### Parameters
 
