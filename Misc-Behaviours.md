@@ -8,7 +8,7 @@ After that you might want to take a look at the [Guides section](https://github.
 
 - **Parameters** list describes all the public variables and settings exposed to you, some of them are UI only, so if you're planning to modify them via other udon behaviours - make sure to check the actual `UdonBehaviour` component on the same object.
 - **Events** list describes all the exposed custom events the component expects to recieve. Most things that are expected to be "Triggered" in some way usually have a `Trigger` event exposed. The full list of events can also be seen at the bottom of the behaviour UI with a convinience button for you to use while testing in editor.
-- **Usage / Examples** is a freeform section with some personal usage advice and other notes
+- **Usage / Examples** is a free-form section with some personal usage advice and other notes
 
 ### Overall approach
 
@@ -16,13 +16,19 @@ You can generally split the things below into `Triggers` and `Actions` (plus som
 
 Most of the time you would add a bunch of `Universal Action` behaviours to the scene and then trigger them from all the different trigger behaviours listed on this page. But this system can also easily interact with other things in your world outside of Udon Toolkit! So don't feel limited by the `Universal Action` and use the `Udon Events` list with other behaviours to mix and match stuff.
 
-> Check out the inclded Demo scene for refernce usage!
+### Terms
+
+- **Event** means Udon Custom Event
+- **To Trigger** means to send a Custom Event or specifically send a `Trigger` custom event
+- **Action** means some kind of reaction to your triggers, generally refers to using Universal Action behaviour
+
+> Check out the included Demo scene for reference usage!
 
 ## Movement / Tracking
 
 ### Universal Tracker
 
-_Tracks local player's Tracking Data source or a Bone transform and copies it over to the target transform_
+_Tracks the local player's Tracking Data source, or a Bone transform and copies it over to the target transform_
 
 ![](https://cdn.vrchat.sh/ut/ub/universal_tracker.png)
 
@@ -60,7 +66,7 @@ _Makes an object follow another object with smooth interpolation_
 
 #### Usage / Examples
 
-Generally good feeling lerp value for scene objects seems to be at around 5-15, for player attached object (like with Universal Tracker) higher values are recommended.
+Generally good feeling lerp value for scene objects seems to be at around 5-15, for the player attached object (like with Universal Tracker) higher values are recommended.
 
 Ignore rotation can be used in cases where you want to have the object look at a particular spot or generally not rotate with the Source object. Thins like Rotation / LookAt or Aim constraints come to mind as good combinations.
 
@@ -79,13 +85,13 @@ _The bread and butter of any world reactivity, allows you to perform various act
 - **Delay Length**: _Only visible when Fire After Delay is checked_. Sets the delay length in seconds
 - **Fire Animation Triggers**: Specifies whether the Animation Triggers should be executed
 - **Animator Triggers List**: A list of Animators and Triggers to fire, you can specify the same Animator multiple times to fire multiple triggers
-- **Fire Udon Events**: Specifies whethere the Udon Events should be sent
+- **Fire Udon Events**: Specifies whether the Udon Events should be sent
 - **Networked**: When checked - Udon Events will be sent to targets set in Network Targets
 - **Network Target**: Specifies who to send the network events to
 - **Udon Events List**: A list of Udon Behaviours and Events to call
 - **Fire Object Toggles**: Specifies whether to Enable/Disable/Toggle objects from the Game Objects List
 - **Game Objects List**: A list of Game Objects to Enable, Disable or Toggle
-- **Fire Audio Events**: Specifies whether to Play the soud clips provided in the Audio List
+- **Fire Audio Events**: Specifies whether to Play the sound clips provided in the Audio List
 - **Audio List**: A list of Audio Sources and Audio Clips to play through them
 
 > Make sure to only use Networked option when executing this trigger locally, e.g. via a UI Button, otherwise you might cause oversync
@@ -93,9 +99,9 @@ _The bread and butter of any world reactivity, allows you to perform various act
 #### Events
 
 - **Trigger**: Triggers this Universal Action
-- **Activate**: Activates the behaviour so it will react to Trigger events
-- **Deactivate**: Deactivates the behaviour so it will no longer react
-- **Toggle**: Toggles the active state, provided for convinience
+- **Activate**: Activates the behaviour, so it will react to Trigger events
+- **Deactivate**: Deactivates the behaviour, so it will no longer react
+- **Toggle**: Toggles the active state, provided for convenience
 
 
 #### Usage / Examples
@@ -106,7 +112,7 @@ This component makes it pretty trivial to do things via UI Buttons simply by cal
 
 You can check out a guide on setting up a basic mirror [right here](https://github.com/orels1/UdonToolkit/wiki/Guides#mirror-toggle) which should provide a good example of Universal Action usage.
 
-The major thing to note here is to make sure that the component and the game object its on is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
+The major thing to note here is to make sure that the component, and the game object its on is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
 
 ***
 
@@ -118,7 +124,7 @@ _Sends events to udon behaviours based on the player's name_
 
 #### Parameters
 
-- **Active**: Determines if the actions will be executed  on Start
+- **Active**: Determines if the actions will be executed on Start
 - **Actions List**: A list of Player Names and Udon Behaviours to send `Trigger` events to
 
 #### Events
@@ -144,7 +150,7 @@ _A "proxy" of sorts that expects a "Trigger" event and sends Networked events to
 #### Parameters
 
 - **Event Target**: Specifies who to send the events to
-- **Udon Events List**: A list of Udon Behaviours and events to send to them
+- **Udon Events List**: A list of Udon Behaviours and Events to send to them
 
 #### Methods
 
@@ -152,9 +158,9 @@ _A "proxy" of sorts that expects a "Trigger" event and sends Networked events to
 
 #### Usage / Examples
 
-Think about this as a very slimmed down Universal Action that can only send events to other Udon Behaviours. While its not that useful on its own - it might serve as a nice layer between UI Buttons and some other behaviours that you want to call for everyone in the room, or their owners.
+Think about this as a middle-man between local only things and the network. While its not that useful on its own - it might serve as a nice layer between UI Buttons, and some other behaviours, that you want to call for everyone in the room, or their owners.
 
-You can achieve the same things by using Universal Action and checking the `Networked` checkbox, but it is heavier as is, so this separation is just a way to simplify things.
+> You can achieve the same results by using Universal Action and checking the `Networked` checkbox, but this is lighter on performance, so this separation is just a way to simplify things.
 
 ***
 
@@ -168,16 +174,16 @@ _Sends events to other behaviours when an object enters and exits a trigger coll
 
 - **Active**: Specifies whether the triggers will fire, as just disabling the object doesn't stop it from reacting to enter/exit events
 - **Collide With**: Specifies the list of layers to filter out the objects you don't want to react to
-- **Networked**: Specifies wether the events should be sent over the network or only fired locally
+- **Networked**: Specifies whether the events should be sent over the network or only fired locally
 - **Network Target**: Specifies who to send the network events to
 - **Enter Events List**: A list of Udon Behaviours and Events to send when the correct object enters the trigger collider
 - **Exit Events List**: A list of Udon Behaviours and Events to send when the correct object exits the trigger collider
 
 #### Events
 
-- **Activate**: Activates the behaviour so it will react to objects
-- **Deactivate**: Deactivates the behaviour so it will no longer react
-- **Toggle**: Toggles the active state, provided for convinience
+- **Activate**: Activates the behaviour, so it will react to objects
+- **Deactivate**: Deactivates the behaviour, so it will no longer react
+- **Toggle**: Toggles the active state, provided for convenience
 
 #### Usage / Examples
 
@@ -187,7 +193,7 @@ The UI will try to guide you around the main pitfalls, but in short - you should
 
 - Setting `Collide With` to either `Player` or `PlayerLocal` on one of the default layers - won't work, as vrchat doesn't allow us to check whether the player is local or remote. One of the solutions to this is to create a new layer in unity, make it collide with either of these and set the `Area Trigger` to it
 - Generally speaking you would want the `Area Trigger` to be on the `MirrorReflection` layer to avoid some weird vrchat issues, unless you have a case where you need a custom layer, e.g. like the one described above
-- Do not use the `Networked` option if `Collide With` is set to `Player`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance. A good rule of thumb when it comes to things like this goes like: "if everyone can see object X enter trigger Y - you can keep everything local"
+- Do not use the `Networked` option if `Collide With` is set to `Player`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance. A good rule of thumb when it comes to things like this: "if everyone can see object X enter trigger Y - you can keep everything local"
 
 ***
 
@@ -199,25 +205,25 @@ _Makes something react to player interaction, VRC SDK2-style_
 
 #### Parameters
 
-- **Active**: Specifies whether the object from being interactible
+- **Active**: Specifies whether the object can be interacted with
 - **Interaction Text**: Sets the text shown when hovering over the object
 - **Proximity**: Sets the interaction distance of the object
-- **Networked**: Specifies whehter the Udon Events should be sent to other players
+- **Networked**: Specifies whether the Udon Events should be sent to other players
 - **Network Target**: Specifies who to send the Udon Events to
 - **Udon Events**: A list of Udon Behaviours and Events to send
 
 #### Methods
 
 - **Interact**: Sends events to provided Udon Behaviours
-- **Activate**: Activates the behaviour so the object will become interactable
-- **Deactivate**: Deactivates the behaviour so the object will no longer be interactable
-- **Toggle**: Toggles the active state, provided for convinience
+- **Activate**: Activates the behaviour, so the object will become interactive
+- **Deactivate**: Deactivates the behaviour, so the object will no longer be interactive
+- **Toggle**: Toggles the active state, provided for convenience
 
 #### Usage / Examples
 
-This is an almost one to one equivalent of the VRC SDK2 `Interact` trigger. Use in combination with `Universal Action` to do something when user clicks on an object.
+This is an almost one-to-one equivalent of the VRC SDK2 `Interact` trigger. Use in combination with `Universal Action` to do something when user clicks on an object.
 
-`Activate`/`Deactivate`/`Toggle` events will also allow you to disable the highlight on the object, if you don't want it to be interactable anymore.
+`Activate`/`Deactivate`/`Toggle` events will also allow you to disable the highlight on the object, if you don't want it to be interactive anymore.
 
 ***
 
@@ -231,25 +237,25 @@ _Sends Events to Udon Behaviours if a target object crosses a particular thresho
 
 - **Active**: Toggles the threshold checks on and off
 - **Target**: The target object to observe
-- **Cross Mode**: Makes this trigger run every time the Target crosses the threshold (either way), also makes it so the trigger doesnt disable itself after the threshold is crossed
+- **Cross Mode**: Makes this trigger run every time the Target crosses the threshold (either way), also makes it, so the trigger doesn't disable itself after the threshold is crossed
 - **Test Mode**: Specifies whether the trigger will fire if ALL or ANY of the specifies boundaries are crossed
 - **Boundary List**: A list of conditions and coordinates to check against, e.g. `Above Y: 10` will make the trigger fire events if the Target gets above 10 units on Y coordinate
-- **Networked**: Specifies whehter the Udon Events should be sent to other players
+- **Networked**: Specifies whether the Udon Events should be sent to other players
 - **Network Target**: Specifies who to send the Udon Events to
 - **Udon Events**: A list of Udon Behaviours and Events to send
 
 #### Events
 
 - **Trigger**: Fires the events specified in the Udon Events list
-- **Activate**: Activates the behaviour so it will start checking the boundaries
-- **Deactivate**: Deactivates the behaviour so it will no perform any checks
-- **Toggle**: Toggles the active state, provided for convinience
+- **Activate**: Activates the behaviour, so it will start checking the boundaries
+- **Deactivate**: Deactivates the behaviour, so it will no perform any checks
+- **Toggle**: Toggles the active state, provided for convenience
 
 #### Usage / Examples
 
 While this might seem confusing at first, the gist of this one is to trigger something when object's position exceeds one of the limits. A good example of it would be using a player head tracker and making it so if the tracker's Y position is below your water level in the map - you enable special fog settings or something like that.
 
-By default the trigger will only run once and disable itself, otherwise it will start triggering things every frame which is not perfect. You can enable it again by sending an `Activate` even to it.
+By default, the trigger will only run once and disable itself, otherwise it will start triggering things every frame which is not perfect. You can enable it again by sending an `Activate` even to it.
 
 Although often you might want to trigger things when the object crosses the limit in either direction. Like turning the fog on and off in the example above. In that case you would want to use the `Cross Mode` option that will trigger once every time the limits are crossed.
 
@@ -280,7 +286,7 @@ _Switches skybox materials or smoothly adjusts values of a single skybox materia
 
 #### Usage / Examples
 
-Main thing to decide on when using this is wether you need to transition instantly or slowly over time. If you want to transition instantly - its very simple
+Main thing to decide on when using this is whether you need to transition instantly or slowly over time. If you want to transition instantly - its very simple
 
 - Prepare 2 skybox materials, plug one into the `Default Skybox` and the other into `Active Skybox`
 - Send a `Trigger` event from one of the Udon Toolkit's many triggers when you want to switch
@@ -295,8 +301,6 @@ If you want to slowly transition between different settings, e.g. between high e
 - Choose `_Exposure` from the dropdown and set the value you want to transition to (e.g. 0.2)
 - Send a `Trigger` event from one of the Udon Toolkit's triggers when you want to start transitioning
 - Done
-
-> As a sidenote - you can make it slowly transition back and forth with by setting `Lerp Time` to some high value, like 600 seconds, and creating a Universal Action trigger that will be delayed by like 605 seconds (just enough for everything to settle down). Then send `Trigger Events` both to the `Skybox Adjustment` and the `Universal Action` and it will make the skybox transition to the dark values over 10 minutes, and then transition back. To loop that - you can make `Universal Action` send `Trigger` event to itself too, so it will constantly call itself every 605 seconds
 
 ***
 
@@ -317,7 +321,7 @@ _Switches between two different fog settings - instantly, or over time_
 - **Active Fog Start**: _Only visible if the fog mode is Linear_. Second fog start range to transition to
 - **Active Fog End**: _Only visible if the fog mode is Linear_. Second fog end range to transition to
 - **Fog Transition Time**: Specifies the duration of the transition, 0 to make it instant
-- **Start Active**: Makes it so the fog will start from the active state, so the first transition will be Active to Default, instead of the other way around
+- **Start Active**: Makes it, so the fog will start from the active state, so the first transition will be Active to Default, instead of the other way around
 - **Set Initial State**: Applies the Default or Active fog settings, based on whether the `Start Active` checkbox is set
 
 #### Events
@@ -352,15 +356,15 @@ _Takes compatible variable values from one Udon Behaviour and displays them in U
 
 #### Events
 
-- **Activate**: Activates the behaviour so it will start reading fresh values
-- **Deactivate**: Deactivates the behaviour so it stop reading values
-- **Toggle**: Toggles the active state, provided for convinience
+- **Activate**: Activates the behaviour, so it will start reading fresh values
+- **Deactivate**: Deactivates the behaviour, so it stops reading values
+- **Toggle**: Toggles the active state, provided for convenience
 
 #### Usage / Examples
 
 > The values are grabbed and assigned in `LateUpdate` to have the most up to date values possible
 
-**Important**: always make sure that Formats and Multipliers lists have at last as many elements as Text Readouts and Slider Readouts lists respectively. The UI should generate the lists for you filled with default values, but it doesnt hurt to double check. Each row of the Formats / Multipliers list corresponds to the same row in the Text/Slider lists.
+**Important**: always make sure Formats and Multipliers lists have at last as many elements as Text Readouts and Slider Readouts lists respectively. The UI should generate the lists for you filled with default values, but it doesn't hurt to double check. Each row of the Formats / Multipliers list corresponds to the same row in the Text/Slider lists.
 
 The formatter works by replacing `{0}` in whatever text you provide to each formatter with the value of the variable. So something like `Speed: {0} u/s` for a variable `speed` in the `Target` that has value of `10` will result in `Speed: 10 u/s` being displayed in the text element.
 
@@ -368,4 +372,4 @@ Multipliers work in a similar fashion - by multiplying a corresponding variable 
 
 `UI Readout` is built to provide a quick way of setting up something like a HUD you can attach to player's head via `Unversal Tracker` that would print out all the needed information from something like a flight system, or a combat system of some sorts. It will pre-populate lists of compatible variables for you, so you wouldn't need to dig into the code to figure out what you can display.
 
-Note that this process can be performance heavy, so you don't want many of these beahviours running at all times, use the `Toggle` event to only read values when needed.
+Note that this process can be performance heavy, so you don't want many of these behaviours running at all times, use the `Toggle` event to only read values when needed.

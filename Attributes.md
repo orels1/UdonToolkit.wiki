@@ -2,7 +2,7 @@
 
 ## Class Attributes
 
-The following attributes are only available to use with classes. Make sure to always inherit from `UTController` base class or they will not do anything.
+The following attributes are only available to use with classes. Make sure to always inherit from `UTController` base class, or they will not do anything.
 
 ### CustomName  
 
@@ -47,15 +47,15 @@ Automatically adds an UdonBehaviour of the specified type to the game object if 
 public class MyBehaviourController : UTController {}
 ```
 
-**Note:** this works by searching through UdonSharpProgramAssets to find the corresponding class. Make sure to create the program asset and the class  before adding this attribute.
+**Note:** this works by searching through UdonSharpProgramAssets to find the corresponding class. Make sure to create the program asset, and the class, before adding this attribute.
 
 ## Field Attributes
 
-These attributes are meant to go on public fields of your Controller. They serve as UI buiding blocks and provide an ability to react to value changes, for example if you would like to do something specific in the scene when user checks a checkbox.
+These attributes are meant to go on public fields of your Controller. They serve as UI building blocks and provide an ability to react to value changes, for example if you would like to do something specific in the scene when user checks a checkbox.
 
-**Note**: these attributes use a property modifier approach, as unity doesn't allow to stack multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UdonPublic]` attribute or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
+**Note**: these attributes use a property modifier approach, as unity doesn't allow stacking multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UdonPublic]` attribute, or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
 
-Many of them can be combined together to form more elaborate UI systems, so something like this is completely normal
+Many of them can be combined to form more elaborate UI systems, so something like this is completely normal
 
 ```cs
 [OnValueChanged("HandleChange"]
@@ -67,7 +67,7 @@ public float duration;
 
 ### Common Parameters
 
-Some attributes share parameter names. One of such parameters is `methodName`. In most cases you will be able to pass either a method or a variable name to it (where it makes sense, there are exceptions and they are mentioned separately).
+Some attributes share parameter names. One of such parameters is `methodName`. In most cases you will be able to pass either a method, or a variable name to it (where it makes sense, there are exceptions, and they are mentioned separately).
 
 ```cs
 // Will execute `ShouldShowBox` to determine whether the box should be visible
@@ -203,7 +203,7 @@ public bool active;
 
 `[OnValueChanged(string methodName)]`
 
-Calls provided method when the value of the variable changes so you can react to it in the UI.  
+Calls provided method when the value of the variable changes, so you can react to it in the UI.  
 Has some special behaviour when used together with [ListView](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview).
 
 For regular fields the method signature should look like `public void MethodName(object value)`
@@ -249,7 +249,7 @@ public void HandleArrayChange(object value, int index) {
 
 When used with `ListView` the method signature should be different: `public void MethodName(object lValue, object rValue, int index)`, where `lValue` and `rValue` represent the left and right variable of the list view at the changed index.
 
-You only need to attach `[OnValueChanged]` to the first instante of a particular `ListView`.
+You only need to attach `[OnValueChanged]` to the first instance of a particular `ListView`.
 
 ```cs
 [OnValueChanged("HandleChange")
@@ -397,7 +397,7 @@ public int intValue;
 
 Shows a popup with options to choose from and support for multiple sources of data. Only supported on string variable types at this time.
 
-You can provide a method or a variable to populate the popup options list. See [Common Parameters](https://github.com/orels1/UdonToolkit/wiki/Attributes#common-parameters) for more info.
+You can provide a method, or a variable, to populate the popup options list. See [Common Parameters](https://github.com/orels1/UdonToolkit/wiki/Attributes#common-parameters) for more info.
 
 ```cs
 // Use a variable to populate the popup options
@@ -478,7 +478,7 @@ public bool extraToggle;
 
 Specifies that the variable should be synced into the actual Udon Behaviour variables.
 
-You can provide a `customVarName` as an argument if you want to use different variable names in the Udon Behaviour and in its controller. That might be useful if you already have a written behaviour but you want better / more readable names in the inspector without refactoring the original code.
+You can provide a `customVarName` as an argument if you want to use different variable names in the Udon Behaviour and in its controller. That might be useful if you already have a written behaviour, but you want better / more readable names in the inspector without refactoring the original code.
 
 ```cs
 // In MyBehaviourController.cs
@@ -522,9 +522,9 @@ These attributes are meant to be added to your public methods and are handled se
 
 Displays a button that calls the specified method, useful for in-editor testing.
 
-The main usecase here is to expose your custom events as buttons in the inspector or provide some extra functionality to speed up iteration process.
+The main use case here is to expose your custom events as buttons in the inspector or provide some extra functionality to speed up iteration process.
 
-Currently these buttons are disabled unless you enter playmode.
+Currently, these buttons are disabled unless you enter play mode.
 
 ```cs
 // Creates and Interact button to trigger the builtin Udon Interact event

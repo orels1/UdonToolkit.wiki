@@ -1,4 +1,4 @@
-UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built using Unity's Custom Property Drawers and Attributes that allows you to quickly create user friendly UI. It also manages all of the data syncing behind the scenes.
+UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built using Unity's Custom Property Drawers and Attributes that allows you to quickly create a user-friendly UI. It also manages all the data syncing behind the scenes.
 
 ## Creating a custom controller
 
@@ -28,8 +28,8 @@ public float activeFogStart;
 public float userFriendlyNameHere;
 ```
 
-- And you're done! Now its time to add all the different variables and utilize [attributes](https://github.com/orels1/UdonToolkit/wiki/Attributes) provided by UdonToolkit to make your UI shine.
-- You can also use any of Unity's built-in attributes with `[UdonPublic]`, altho not everything is compatible with some of the more complex ones in the Toolkit, so just experiment and see what works! And if something breaks in the process - [feel free to submit an issue](https://github.com/orels1/UdonToolkit/issues/new) ;)
+- And you're done! Now it's time to add all the different variables and utilize [attributes](https://github.com/orels1/UdonToolkit/wiki/Attributes) provided by UdonToolkit to make your UI shine.
+- You can also use any of Unity's built-in attributes with `[UdonPublic]`, although not everything is compatible with some of the more complex ones in the Toolkit, so just experiment and see what works! If something breaks in the process - [feel free to submit an issue](https://github.com/orels1/UdonToolkit/issues/new) ;)
 
 > **Tip**: You can use `UTTestController` as a reference for your own
 
@@ -45,7 +45,7 @@ public void Activate() {
 }
 ```
 
-Another thing that might be useful when creating your own UIs is the `SetupController` override. This method is called every time before the main UI render so you can use it to check the current variables and maybe perform some actions based on that.
+Another thing that might be useful when creating your own UIs is the `SetupController` override. This method is called every time before the main UI render, so you can use it to check the current variables and maybe perform some actions based on that.
 
 ```cs
 [HideInInspector] public bool isLinear;

@@ -25,6 +25,6 @@ An example of setting up a mirror toggle via UI Button would look like this:
 
 You're done! Now you can toggle your mirror via UI button in Udon.
 
-The major thing to note here is to make sure that the component and the game object its on is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
+The major thing to note here is to make sure that the component, and the game object its on, is always enabled if you're using the `Delay` parameter, otherwise it will never fire as the Update method will never be called.
 
 ***

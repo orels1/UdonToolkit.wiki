@@ -32,7 +32,7 @@ If you find that something is broken or works not as you would expect - please p
 
 ## UI System
 
-UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built using Unity's Custom Property Drawers and Attributes that allows you to quickly create user friendly UI. It also manages all of the data syncing behind the scenes. You can [read more here](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own).
+UdonToolkit is not just a set of prebuilt behaviours, but also a UI system built using Unity's Custom Property Drawers and Attributes that allows you to quickly create user-friendly UI. It also manages all the data syncing behind the scenes. You can [read more here](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own).
 
 ## Thanks
 
