@@ -36,12 +36,18 @@ _Tracks the local player's Tracking Data source, or a Bone transform and copies 
 
 - **Track Bone**: Switches between tracking a Tracking Data source (Head/Hands) and tracking Bones
 - **Bone**: *Only visible when Track Bone is checked*. Specifies which Bone to track
+- **Track Player Base**: Switches to player base tracking mode where the Target Transform will follow the player's ground position
+- **Track Playspace**: Switches to playspace tracking mode. Allows Target Transform to persist in players playspace, only moving when the player moves with the stick
 - **Tracking Target**: *Only visible when Track Bone is unchecked*. Specifies which Tracking Data target to use
 - **Target Transform**: Transform to copy the tracked Bone / Tracking Data position and rotation to
 - **Track Position**: Specifies whether the position should be copied
 - **Track Rotation**: Specifies whether the rotation should be copied
 - **Tracking Correction**: Allows to apply an extra X/Y/Z rotation to the transform after copying it over
 - **Follow Main Camera**: _For editor use only_. Makes the object follow the main camera, helpful for editor testing
+
+#### Events
+
+- **Reset Offsets**: Resets the player offsets from their player base tracker. Call this to calibrate player offsets at least once, otherwise the tracking will be wrong
 
 #### Usage / Examples
 
