@@ -332,8 +332,8 @@ _Switches between two different fog settings - instantly, or over time_
 
 #### Events
 
-- **Activate Fog**: Explicitly transitions from Default to Active state
-- **Deactivate Fog**: Explicitly transitions from Active to Default state
+- **ActivateFog**: Explicitly transitions from Default to Active state
+- **DeactivateFog**: Explicitly transitions from Active to Default state
 - **Trigger**: Switches between the two states or starts a smooth transition
 
 #### Usage / Examples
