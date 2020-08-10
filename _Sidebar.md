@@ -4,7 +4,7 @@
 
 ## Systems
 
-[Camera System](https://github.com/orels1/UdonToolkit/Wiki/Camera-System)
+[Camera System](https://github.com/orels1/UdonToolkit/wiki/Camera-System)
 
 ## [Misc Behaviours](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours)
 
