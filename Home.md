@@ -11,7 +11,7 @@ If you find that something is broken or works not as you would expect - please p
 
 ## Installation
 
-- Grab the latest package [from releases](https://github.com/orels1/UdonToolkit/releases/tag/v0.1.1)
+- Grab the latest package [from releases](https://github.com/orels1/UdonToolkit/releases)
 - Import it into the project
 
 > It is required to use the default path as for now asset paths are hardcoded
