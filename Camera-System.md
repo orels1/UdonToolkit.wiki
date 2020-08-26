@@ -5,7 +5,7 @@
 ### Quick Setup Guide
 
 - Follow the general [installation guide](https://github.com/orels1/UdonToolkit/wiki#requirements)
-- Import the PostProcessing package by clicking `Window` -> `Package Manager` in unity and searching for `PostProcessing`
+- Import the PostProcessing package by clicking `Window` -> `Package Manager` in Unity and searching for `PostProcessing`
 - Create an empty object in your scene where you want your camera to be spawned
 - Click on `Window` -> `UdonToolkit` -> `Camera System Setup` in the unity top bar
 - Drag and drop the created empty into the Camera Position field
