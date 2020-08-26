@@ -371,7 +371,7 @@ Set the Default and Active setting and then use something like an `Area Trigger`
 
 ## Advanced
 
-> This area intended more for people developing their own Udon stuff just to make their life easier and more organized, be advised
+> This area intended for advanced content creators and people developing their own Udon stuff just to make their life easier and more organized, be advised
 
 ### UI Readout
 
@@ -407,3 +407,37 @@ Multipliers work in a similar fashion - by multiplying a corresponding variable 
 `UI Readout` is built to provide a quick way of setting up something like a HUD you can attach to player's head via `Unversal Tracker` that would print out all the needed information from something like a flight system, or a combat system of some sorts. It will pre-populate lists of compatible variables for you, so you wouldn't need to dig into the code to figure out what you can display.
 
 Note that this process can be performance heavy, so you don't want many of these behaviours running at all times, use the `Toggle` event to only read values when needed.
+
+***
+
+### Shader Feeder
+
+_Passes various shader properties to a provided Mesh renderer_
+
+![](https://cdn.vrchat.sh/ut/ub/shader_feeder.png)
+
+#### Parameters
+
+- **Active**: Turns the shader property value updates on and off
+- **Source**: The shader to get the property names from
+- **Targets**: The list of MeshRenderers to pass the property values to
+- **Custom Update Rate**: Specifies whether a custom Update Rate should be used, if unchecked - the values will be passed every frame
+- **Update Rate**: (Only visible if Custom Update Rate is checked) Specifies how often the values should be set, Per Second or Per Minute (think of it as BPM mode)
+- **Set Scene Start Time**: Specifies whether scene start time should be passed on world load
+- **Start Time Target**: Name of the property to pass the start time to
+- **Set Cycle Length**: (Only visible if Custom Update Rate is checked) Specifies whether the current cycle time (based on a Custom Update Rate) should be passed on Start
+- **Cycle Length Target**: Name of the property to pass the cycle length to
+- **Set Cycle Start Time**: Specifies whether the current time (which is also the time of the current update cycle start) should be passed
+- **Cycle Time Target**: Name of the property to pass the cycle start time to
+- **Slider Sources**: List of Slider components and corresponding property names to pass the Slider values to
+- **Transform Sources**: List of Transforms and corresponding property names to pass the Transform positions to
+
+#### Usage / Examples
+
+One of the most common examples would be to use `ShaderFeeder` as a way to pass some object's position to a shader. Player position being one of those, if used in combination with [UniversalTracker in a Player Base Tracking mode](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#universal-tracker).
+
+To do that you will want to add a Transform that follows the Player to the Transform Sources list and choose a property to pass the value too and that's it!
+
+Another popular choice would be to make an object do something on beat, in that case all you need is the Cycle Start Time and Cycle Length to be passed every Update Cycle. Check the Custom Update Rate and select Per Minute as the mode with your target BPM, and you're done!
+
+The `ShaderFeeder` demo scene includes 2 basic shaders for things mentioned above: a Light Bridge of sorts that tracks a transform, and a BPM synced pulse with adjustable hue.

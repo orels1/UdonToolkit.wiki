@@ -22,6 +22,7 @@ A collection of small, general / single purpose built behaviours
 [Skybox Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#skybox-adjustment)  
 [Fog Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#fog-adjustment)  
 [UI Readout](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#ui-readout)  
+[Shader Feeder](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#shader-feeder)  
 
 ## [Guides](https://github.com/orels1/UdonToolkit/wiki/Guides)
 
