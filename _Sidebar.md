@@ -18,6 +18,7 @@ A collection of small, general / single purpose built behaviours
 [Area Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#area-trigger)  
 [Interact Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-behaviours#interact-trigger)  
 [Object Boundary Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#object-boundary-trigger)  
+[Platform Trigger](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#platform-trigger)  
 [Skybox Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#skybox-adjustment)  
 [Fog Adjustment](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#fog-adjustment)  
 [UI Readout](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours#ui-readout)  

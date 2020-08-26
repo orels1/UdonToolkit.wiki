@@ -267,6 +267,32 @@ By default, the trigger will only run once and disable itself, otherwise it will
 
 Although often you might want to trigger things when the object crosses the limit in either direction. Like turning the fog on and off in the example above. In that case you would want to use the `Cross Mode` option that will trigger once every time the limits are crossed.
 
+***
+
+### Platform Trigger
+
+_Sends Events to Udon Behaviours based on the User's Platform_
+
+![](https://cdn.vrchat.sh/ut/ub/platform_trigger.png)
+
+#### Parameters
+
+- **Fire On Start**: Specifies whether the events should be sent on start
+- **Desktop Events**: A list of Udon Behaviours and Events to send if the Player is on Desktop
+- **VR Events**: A list of Udon Behaviours and Events to send if the Player is in VR
+
+#### Events
+
+- **Trigger**: Fires the events specified in the Desktop/VR Events Lists
+
+#### Usage / Examples
+
+By default this trigger will fire on the world load, unless the `Fire On Start` is unchecked.
+
+Generally speaking this behaviours is aimed at providing better cross-platform support. Its pretty common to have separate versions of game mechanics, pickups, etc for different platforms that are enabled and disabled on Start.
+
+You can also send the `Trigger` event to `Platform Trigger` to execute it again, e.g. if something happens in your world and you want Desktop / VR react to it differently. 
+
 ## Visuals
 
 ### Skybox Adjustment
