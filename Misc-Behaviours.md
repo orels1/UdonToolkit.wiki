@@ -97,6 +97,8 @@ _The bread and butter of any world reactivity, allows you to perform various act
 - **Udon Events List**: A list of Udon Behaviours and Events to call
 - **Fire Object Toggles**: Specifies whether to Enable/Disable/Toggle objects from the Game Objects List
 - **Game Objects List**: A list of Game Objects to Enable, Disable or Toggle
+- **Fire Collider Toggles**: Specifies whether to Enable/Disable/Toggle the colliders from the Colliders List
+- **Colliders List**: A list of Colliders to Enable, Disable or Toggle
 - **Fire Audio Events**: Specifies whether to Play the sound clips provided in the Audio List
 - **Audio List**: A list of Audio Sources and Audio Clips to play through them
 
