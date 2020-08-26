@@ -462,9 +462,9 @@ public string[] GetOptions() {
 
 `[Popup(PopupSource sourceType, string methodName, [bool hideLabel])]`
 
-By providing an explicit `sourceType` other than `Method` you can use the built-in Toolkit's ability to fetch a list of Animator Triggers or Udon Behaviour Custom Events. If there are no triggers or events available - the UI will inform you about it.
+By providing an explicit `sourceType` other than `Method` you can use the built-in Toolkit's ability to fetch a list of Animator Triggers, Udon Behaviour Custom Events or Shader Properties of a particular type. If there are no triggers or events available - the UI will inform you about it.
 
-There are plans to add moure sources in the future, like Material properties and other native elements.
+There are plans to add more sources in the future, like Material properties and other native elements.
 
 You can combine this with [`[ListView]` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview) to achieve dictionary-style results for Udon Behaviours.
 
@@ -474,15 +474,26 @@ You can combine this with [`[ListView]` attribute](https://github.com/orels1/Udo
 public Animator animator;
 
 // Using an Animator source type to auto fetch Triggers from the `animator` variable
-[Horizontal("AnimationTrigger")] [Popup(PopupAttribute.PopupSource.Animator, "@animator", true)]
+[Horizontal("AnimationTrigger")] [Popup(PopupAttribute.PopupSource.Animator, "@animator", true)] [UdonPublic]
 public string somePopupVar;
 
 [Horizontal("BehaviourTrigger")] [HideLabel] [UdonPublic]
 public UdonBehaviour behaviour;
 
 // Using an UdonBehaviour source type to auto fetch Custom Events from the `behaviour` variable
-[Horizontal("BehaviourTrigger")] [Popup(PopupAttribute.PopupSource.UdonBehaviour, "@behaviour", true)]
+[Horizontal("BehaviourTrigger")] [Popup(PopupAttribute.PopupSource.UdonBehaviour, "@behaviour", true)] [UdonPublic]
 public string behaviourPopupVar;
+
+[Horizontal("ShaderProperty")] [HideLabel] [UdonPublic]
+public Shader shader;
+
+// Using a Shader source type to auto fetch `float` Shader Properties from the `shader` variable
+[Horizontal("ShaderProperty")] [Popup(PopupAttribute.PopupSource.Shader, "@shader", true)] [UdonPublic]
+public string shaderPopupVar;
+
+// You can also specify which type of shader proeprty to grab
+[Popup(PopupAttribute.PopupSource.Shader, "@shader", PopupAttribute.ShaderPropType.Vector, false)] [UdonPublic]
+public string shaderPopupVectorVar;
 ```
 
 ![s](https://cdn.vrchat.sh/ut/Popup%20Custom%20Source.png)
