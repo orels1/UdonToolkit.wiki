@@ -572,7 +572,7 @@ These attributes are meant to be added to your public methods and are handled se
 
 ### Button
 
-`[Button(string text)]`
+`[Button(string text, [bool activeInEditMode])]`
 
 Displays a button that calls the specified method, useful for in-editor testing.
 
@@ -594,6 +594,12 @@ public void Interact() {
 public void Activate() {
   if (uB == nul) return;
   uB.SendCustomEvent("Activate");
+}
+
+// Creates a button that will be clickable in edit mode
+[Button("Editor Action", true)]
+public void DoEditorStuff() {
+  Debug.Log("We're doing editor stuff!");
 }
 ```
 

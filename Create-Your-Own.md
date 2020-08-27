@@ -10,20 +10,20 @@ Creating a custom controller for your Udon Behaviour goes as follows
 - Create a new folder called Controllers somewhere in your project
 - Create a new C# class called `<YourBehaviourName>Controller` which inherits from `UTController`
 
-```cs
+```c#
 public class FogAdjustmentController : UTController {}
 ```
 
 - Define public variables in that class adding `[UdonPublic]` attribute to them 
 
-```cs
+```c#
 [UdonPublic]
 public float activeFogStart;
 ```
 
 - If you call the variables the same as in your Udon Behaviours - that's it. UTController class will take care of saving them on change for you. If you want to specify a different name for better readability in UI, while keeping the names inside of UdonBehaviours the same, you can pass a custom name
 
-```cs
+```c#
 [UdonPublic("myCrypticName")]
 public float userFriendlyNameHere;
 ```
@@ -37,7 +37,7 @@ public float userFriendlyNameHere;
 
 `UTController` provides some extra things apart from just syncing variables marked as `[UdonPublic]`. It stores a reference to the currently attached UdonBehaviour in the variable called `uB` so you can use it in your code, e.g. to make a button that sends a custom event in playmode.
 
-```cs
+```c#
 [Button("Activate")]
 public void Activate() {
   if (uB == nul) return;
@@ -47,7 +47,7 @@ public void Activate() {
 
 Another thing that might be useful when creating your own UIs is the `SetupController` override. This method is called every time before the main UI render, so you can use it to check the current variables and maybe perform some actions based on that.
 
-```cs
+```c#
 [HideInInspector] public bool isLinear;
 
 // Udon Toolkit uses this in FogAdjustmentController to read the current fog mode and set an internal bool to display controls for the relevant fog type
@@ -58,6 +58,10 @@ public override void SetupController() {
 // Now we can use this value in [HideIf]
 [HideIf("@isLinear")][UdonPublic] public float activeFogDensity;
 ```
+
+UTController also shows `Copy to Udon` and `Copy from Udon` buttons at the very bottom. By default, the values will be synced from the Controller into Udon on any value change, as well as synced back from Udon to the Controller when you inspect it.
+
+This allows you to attach a Controller (e.g. generated with the Controller Generator) to an existing Behaviour and have all the current values already there. If there is a case the automated sync didn't catch - you can use the Manual Value Sync buttons to sync them either way.
 
 ## Controller Generator
 
