@@ -7,7 +7,7 @@ The basic principle of most things in the Toolkit is that there are `Triggers` a
 
 An example of setting up a mirror toggle via UI Button would look like this:
 - Add a VRC Mirror prefab, disable it to save performance by default
-- Add a `Universal Action Controller` to the Mirror object
+- Add a `Universal Action` to the Mirror object
 - Make sure `Active` is checked, check `Fire Object Toggles`, click on the `Game Objects List` and click `Add Element`
 - Drag your Mirror object into the empty field, select `Toggle` in the dropdown on the right
 

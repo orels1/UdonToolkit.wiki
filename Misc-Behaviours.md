@@ -7,7 +7,7 @@ After that you might want to take a look at the [Guides section](https://github.
 ### How to read the docs
 
 - **Parameters** list describes all the public variables and settings exposed to you, some of them are UI only, so if you're planning to modify them via other udon behaviours - make sure to check the actual `UdonBehaviour` component on the same object.
-- **Events** list describes all the exposed custom events the component expects to recieve. Most things that are expected to be "Triggered" in some way usually have a `Trigger` event exposed. The full list of events can also be seen at the bottom of the behaviour UI with a convinience button for you to use while testing in editor.
+- **Events** list describes all the exposed custom events the component expects to receive. Most things that are expected to be "Triggered" in some way usually have a `Trigger` event exposed. The full list of events can also be seen at the bottom of the behaviour UI with a convinience button for you to use while testing in editor.
 - **Usage / Examples** is a free-form section with some personal usage advice and other notes
 
 ### Overall approach

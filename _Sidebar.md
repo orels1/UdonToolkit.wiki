@@ -1,6 +1,7 @@
 ## [Udon Toolkit](https://github.com/orels1/UdonToolkit/wiki)
 
 [General Usage Guide](https://github.com/orels1/UdonToolkit/wiki)
+[Migration to v0.4.0](https://github.com/orels1/UdonToolkit/wiki/V4-Migration)
 
 ## Systems
 
@@ -43,7 +44,6 @@ A collection of attributes to create custom UIs for your own behaviours
 
 [CustomName](https://github.com/orels1/UdonToolkit/wiki/Attributes#customname)  
 [HelpMessage](https://github.com/orels1/UdonToolkit/wiki/Attributes#helpmessage)  
-[ControlledBehaviour](https://github.com/orels1/UdonToolkit/wiki/Attributes#controlledbehaviour)  
 
 ### Field Attributes
 

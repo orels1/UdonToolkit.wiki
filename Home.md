@@ -7,28 +7,30 @@ If you find that something is broken or works not as you would expect - please p
 ## Requirements
 
 - [VRC SDK3 with Udon](https://vrchat.com/home/download)
-- [Udon Sharp Compiler](https://github.com/Merlin-san/UdonSharp)
+- [Udon Sharp Compiler](https://github.com/Merlin-san/UdonSharp) (v0.18+)
 
 ## Installation
 
 - Grab the latest package [from releases](https://github.com/orels1/UdonToolkit/releases)
 - Import it into the project
+    - If you're upgrading from version prior to 0.4.0 - you'll need to close and open the scene again after import
+- Open your `Project Settings` -> `UdonSharp` and in the `Default Behaviour Editor` select `UdonToolkit Editor`
 
-> It is required to use the default path as for now asset paths are hardcoded
+> It is required to use the default path when importing as for now asset paths are hardcoded
 
 ## How to use
 
 - Find a behaviour you need in the list on the right
 - Select a Game Object you want to use (or make a new one)
-- Click `Add Component` and type the name of a Behaviour, you should see a corresponding controller in the list. So for `Universal Action` a `Universal Action Controller` should pop up
-- A new component with all the corresponding UI and parameters should appear, alongside an Udon Behaviour component that has a behaviour already attached.
-- If its your first time using Udon Toolkit, you might want to click "Compile All Behaviours", after that you can leave the Udon Behaviour component alone, you will only ever need to interact with the custom Controller UI if everything works as expected
+- Click `Add Component` and type the name of a Behaviour
+- A new component with all the corresponding UI and parameters should appear
+- If it is your first time using Udon Toolkit, you might want to click "Compile All Behaviours" 
 
-> **Tip**: You can click on the small blue book icon on the Controller component to open the docs for that particular controller
+> **Tip**: You can click on the `?` icon in the Behaviour header to open the docs for that particular controller
 
 ## Known Issues
 
-- Prefabs are fundamentally broken in Udon as of July 2020. Toolkit will show a warning if you will try to use a prefab, it is **highly recommended** to unpack the prefab before editing anything, as values can just reset to whatever they were before when entering play mode
+- Prefabs are fundamentally broken in Udon as of August 2020. Toolkit will show a warning if you will try to use a prefab, it is **highly recommended** to unpack the prefab before editing anything, as values can just reset to whatever they were before when entering play mode
 
 ## UI System
 

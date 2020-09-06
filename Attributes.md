@@ -2,18 +2,17 @@
 
 ## Class Attributes
 
-The following attributes are only available to use with classes. Make sure to always inherit from `UTController` base class, or they will not do anything.
+The following attributes are only available to use with your behaviour classes.
 
 ### CustomName  
 
 `[CustomName(string name)]`
 
-Sets a custom name shown in the controller's header bar.  
-Shows `<NameOfControllerClass>` with `Controller` part stripped by default, e.g. `MyBehaviourController` would be shown as `MyBehaviour` by default
+Sets a custom name shown in the header bar, otherwise the header bar is hidden.
 
 ```c#
 [CustomName("My Fancy Controller")]
-public class MyBehaviourController : UTController {}
+public class MyUdonSharpBehaviour : UdonSharpBehaviour {}
 ```
 
 ![s](https://cdn.vrchat.sh/ut/Custom%20Name.png)
@@ -29,31 +28,18 @@ Usually used to describe the purpose of the behaviour if it is not obvious, or t
 
 ```c#
 [HelpMessage("This behaviour should be enabled at all times")]
-public class MyBehaviourController : UTController {}
+public class MyUdonSharpBehaviour : UdonSharpBehaviour {}
 ```
 
 ![s](https://cdn.vrchat.sh/ut/Help%20Message.png)
 
 ***
 
-### ControlledBehaviour  
-
-`[ControlledBehaviour(Type udonSharpBehaviour)]`
-
-Automatically adds an UdonBehaviour of the specified type to the game object if no Udon Behaviour component is provided. Makes the setup easier for the end user, allowing them to just add the Controller which will take care of everything else.
-
-```c#
-[ControlledBehaviour(typeof(MyBehaviour))]
-public class MyBehaviourController : UTController {}
-```
-
-**Note:** this works by searching through UdonSharpProgramAssets to find the corresponding class. Make sure to create the program asset, and the class, before adding this attribute.
-
 ## Field Attributes
 
 These attributes are meant to go on public fields of your Controller. They serve as UI building blocks and provide an ability to react to value changes, for example if you would like to do something specific in the scene when user checks a checkbox.
 
-**Note**: these attributes use a property modifier approach, as unity doesn't allow stacking multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UdonPublic]` attribute, or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
+**Note**: these attributes use a property modifier approach, as unity doesn't allow stacking multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UTEditor]` attribute, or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
 
 Many of them can be combined to form more elaborate UI systems, so something like this is completely normal
 
@@ -61,7 +47,7 @@ Many of them can be combined to form more elaborate UI systems, so something lik
 [OnValueChanged("HandleChange"]
 [HelpBox("Value cannot be negative", "CheckValueValidity")]
 [HideIf("@!transition")]
-[HideLabel] [UdonPublic]
+[HideLabel] [UTEditor]
 public float duration;
 ```
 
@@ -71,7 +57,7 @@ Some attributes share parameter names. One of such parameters is `methodName`. I
 
 ```c#
 // Will execute `ShouldShowBox` to determine whether the box should be visible
-[HelpBox("", "ShouldShowBox")] [UdonPublic];
+[HelpBox("", "ShouldShowBox")] [UTEditor];
 public bool active;
 
 // Must return `bool`
@@ -84,11 +70,11 @@ To use a variable instead of a method - prefix the variable name with `@`, you c
 
 ```c#
 // Will show if active is `true`
-[HelpBox("", "@active")] [UdonPublic];
+[HelpBox("", "@active")] [UTEditor];
 public bool active;
 
 // Will show if active is `false`
-[HelpBox("", "@!active")] [UdonPublic];
+[HelpBox("", "@!active")] [UTEditor];
 public bool active;
 ```
 
@@ -101,7 +87,7 @@ This can be any public variable of a class, doesn't have to be specifically the 
 Displays a visual separator box with some text
 
 ```c#
-[SectionHeader("General")][UdonPublic]
+[SectionHeader("General")][UTEditor]
 public Transform sourceTransform;
 ```
 
@@ -118,22 +104,22 @@ Displays a box with a help message. You can conditionally hide and show the box 
 ```c#
 // Always visible
 [HelpBox("This option disables rotation transfer")]
-[UdonPublic]
+[UTEditor]
 public bool ignoreRotation;
 
 // Only visible if provided variable is set to `true`
 [HelpBox("This option disables rotation transfer", "@ignoreRotation")]
-[UdonPublic]
+[UTEditor]
 public bool ignoreRotation;
 
 // Only visible if provided variable is set to `false`
 [HelpBox("This option disables rotation transfer", "@!ignoreRotation")]
-[UdonPublic]
+[UTEditor]
 public bool ignoreRotation;
 
 // Only visible if the provided method returns `true`
 [HelpBox("This option disables rotation transfer", "ShowIgnoreHelp")]
-[UdonPublic]
+[UTEditor]
 public bool ignoreRotation;
 
 public bool ShowIgnoreHelp() {
@@ -156,14 +142,14 @@ public bool enableEffects = true;
 
 // Hides the field if `enableEffects` is unchecked
 [HideIf("@!enableEffects")]
-[UdonPublic]
+[UTEditor]
 public float effectsDuration;
 
 public bool skipTransition;
 
 // Hides the field if `skipTransition` is checked
 [HideIf("This option disables rotation transfer", "@skipTransition")]
-[UdonPublic]
+[UTEditor]
 public float transitionDuration;
 
 // Hides the fields if the provided method returns true
@@ -171,11 +157,11 @@ public bool enableEffects;
 public float effectsDuration;
 
 [HideIf("HideExtras")]
-[UdonPublic]
+[UTEditor]
 public bool extraOption1;
 
 [HideIf("HideExtras")]
-[UdonPublic]
+[UTEditor]
 public bool extraOption2;
 
 public bool HideExtras() {
@@ -193,7 +179,7 @@ Simply hides the field label and draws the value field only. Helpful in combinat
 
 ```c#
 // Will show the checkbox only
-[HideLabel] [UdonPublic]
+[HideLabel] [UTEditor]
 public bool active;
 ```
 
@@ -206,33 +192,38 @@ public bool active;
 Calls provided method when the value of the variable changes, so you can react to it in the UI.  
 Has some special behaviour when used together with [ListView](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview).
 
-For regular fields the method signature should look like `public void MethodName(object value)`
+> **Due to limitations of Udon - the use of `#if !UDONSHARP_COMPILER && UNITY_EDITOR` is required for the handler methods**
+
+For regular fields the method signature should look like `public void MethodName(SerializedObject value)`
 
 ```c#
 // Will call the provided method with the fresh value every time it changes
-[OnValueChanged("ToggleLights")] [UdonPublic]
+[OnValueChanged("ToggleLights")] [UTEditor]
 public bool lightsActive;
 
 // Incoming value will be the new value, while the current variable will not be updated yet.
 // This allows you to compare old and new values.
-public void ToggleLights(object value) {
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void ToggleLights(SerializedProperty value) {
   // cast to the expected type first
-  var val = ((SerializedProperty) value)?.boolValue;
+  var val = value?.boolValue;
   if (value) {
     // do something here
   } else {
     // do something here
   }
 }
+#endif
 ```
 
 For array type fields the method signature is `public void MethodName(object value, int index)`
 
 ```c#
-[OnValueChanged("HandleArrayChange")] [UdonPublic]
+[OnValueChanged("HandleArrayChange")] [UTEditor]
 public string[] namesList;
 
-public void HandleArrayChange(object value, int index) {
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void HandleArrayChange(SerializedProperty value, int index) {
   // if value is `null` - the value at `index` was removed
   if (value == null) {
     // handle removal
@@ -245,6 +236,7 @@ public void HandleArrayChange(object value, int index) {
   }
   // handle change of an existing value
 }
+#endif
 ```
 
 When used with `ListView` the method signature should be different: `public void MethodName(object lValue, object rValue, int index)`, where `lValue` and `rValue` represent the left and right variable of the list view at the changed index.
@@ -253,14 +245,15 @@ You only need to attach `[OnValueChanged]` to the first instance of a particular
 
 ```c#
 [OnValueChanged("HandleChange")
-[ListView("Events List")][UdonPublic]
+[ListView("Events List")][UTEditor]
 public UdonBehaviour[] udonTargets;
 
-[ListView("Events List")][UdonPublic]
+[ListView("Events List")][UTEditor]
 public string[] udonEvents;
 
 // Handle a change of row values
-public void HandleChange(object lValue, object rValue, int index) {
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void HandleChange(SerializedProperty lValue, object rValue, int index) {
   // when the value is removed - both will be null
   if (lValue == null && rValue == null) {
     // handle the removal of a row at `index` here
@@ -275,38 +268,47 @@ public void HandleChange(object lValue, object rValue, int index) {
   var rCasted = ((SerializedProperty) rValue)?.stringValue;
   // handle change of an existing values
 }
+#endif
 ```
 
 If you wish to get a full value instead of just the changed elements in both Array types and the `ListView` powered blocks, you will need to use a different signature.
 
-- For regular arrays: `public void MethodName(object value)`
-- For `ListView` blocks: `public void MethodName(object lValue, object rValue)`
+- For regular arrays: `public void MethodName(SerializedProperty[] value)`
+- For `ListView` blocks: `public void MethodName(SerializedProperty[] lValue, SerializedProperty[] rValue)`
 
-From there you can cast those to `SerializedProperty[]` and use as you please.
+If you also want to update some other value on the same object inside the change handler function - you need to accept an incoming `SerializedObject` as well
+
+- For regular arrays: `public void MethodName(SerializedObject obj, SerializedProperty[] value)`
+- For `ListView` blocks: `public void MethodName(SeriazliedObject obj, SerializedProperty[] lValue, SerializedProperty[] rValue)`
+
+You can then use it to update properties like `obj.FindProperty("someProp").floatValue = 0.01f`
 
 ```c#
-[OnValueChanged("HandleArrayChange")] [UdonPublic]
+[OnValueChanged("HandleArrayChange")] [UTEditor]
 public string[] namesList;
 
 // Log current array value as `Values: array[0], array[1]...`
-public void HandleArrayChange(object value) {
-  var casted = (value as SerializedProperty[]).ToList();
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void HandleArrayChange(SerializedProperty[] value) {
+  var casted = value.ToList();
   // don't forget to grab the value of needed type or cast it from i.objectReferenceType as <yourTargetType>
   Debug.LogFormat("Values: {0}", string.Join(", ", casted.Select(i => i.floatValue).ToArray()));
 }
+#endif
 
 // Works for `ListView too
 [OnValueChanged("Hand`leChange")
-[ListView("Events List")][UdonPublic]
+[ListView("Events List")][UTEditor]
 public UdonBehaviour[] udonTargets;
 
-[ListView("Events List")][UdonPublic]
+[ListView("Events List")][UTEditor]
 public string[] udonEvents;
 
 // Log current `ListView` value as `Event: udonEvents[i], Target udonTargets[i].name`
-public void HandleChange(object lValue, object rValue) {
-  var cLeft = (leftVal as SerializedProperty[]).ToList();
-  var cRight = (rightVal as SerializedProperty[]).ToList();
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void HandleChange(SerializedProperty[] lValue, SerializedProperty[] rValue) {
+  var cLeft = leftVal.ToList();
+  var cRight = rightVal.ToList();
   var eventNames = new List<string>();
   for (int i = 0; i < cLeft.Count; i++) {
     var behName = cLeft[i].objectReferenceValue != null
@@ -316,9 +318,22 @@ public void HandleChange(object lValue, object rValue) {
   }
   Debug.Log(string.Join("\n", eventNames));
 }
+#endif
+
+[OnValueChanged("HandleSliderChange")] [RangeSlider(0, 2) [UTEditor]
+public float someFloat = 0.2f;
+
+public bool someBoolProp;
+
+// Modify another property in response to a value change
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public void HandleSliderChange(SerializedObject obj, SerializedProperty value) {
+  obj.FindProperty("someBoolProp").boolValue = value.floatValue > 1;
+}
+#endif
 ```
 
-> Check `UTTestController` for live examples!
+> Check `UTTestController.cs` for live examples!
 
 ***
 
@@ -331,11 +346,11 @@ You can define variables in any order, they can even have other variables betwee
 
 ```c#
 // When using object types its pretty common to use a `[HideLabel]` attribute to make the UI cleaner
-[Horizontal("Group")] [HideLabel] [UdonPublic]
+[Horizontal("Group")] [HideLabel] [UTEditor]
 public GameObject varA;
 
 // Only 2 variables per group are supported at this time
-[Horizontal("Group")] [HideLabel] [UdonPublic]
+[Horizontal("Group")] [HideLabel] [UTEditor]
 public string varB;
 
 // You can have many groups in a controller
@@ -361,10 +376,10 @@ This is a cornerstone attribute of UdonToolkit. Due to dictionaries not being ex
 ListView covers that use case and provides some extras when combined with the [Popup attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#popup).
 
 ```c#
-[ListView("Udon Events List")] [UdonPublic]
+[ListView("Udon Events List")] [UTEditor]
 public UdonBehaviour[] udonTargets;
 
-[ListView("Udon Events List")] [UdonPublic]
+[ListView("Udon Events List")] [UTEditor]
 public string[] udonEvents;
 ```
 
@@ -376,11 +391,11 @@ You only need to configure the extra parameters in the first instance of `ListVi
 
 ```c#
 // You can also customize the add button text via an extra argument
-[ListView("Udon Events List", "AddEvent", "Add new Event")] [UdonPublic]
+[ListView("Udon Events List", "AddEvent", "Add new Event")] [UTEditor]
 public UdonBehaviour[] udonTargets;
 
 // No need to define extra configuration here, the first instance of `ListView` for that group name is going to be used
-[ListView("Udon Events List")] [UdonPublic]
+[ListView("Udon Events List")] [UTEditor]
 public string[] udonEvents;
 
 // The addition is fully relegated to your custom method, you can do whatevery you find suitable in here
@@ -400,12 +415,12 @@ public void AddEvent() {
 Combining it with a `[Popup]` attribute is the way this is used the most across Udon Toolkit's behaviours. Creating list of Udon events and Animator triggers becomes a matter of a single line of code that handles everything behind the scenes.
 
 ```c#
-[ListView("Udon Events List")] [UdonPublic]
+[ListView("Udon Events List")] [UTEditor]
 public UdonBehaviour[] udonTargets;
 
 // You can combine many attributes together, here we use `Popup` to automatically populate the events list for us
 [ListView("Udon Events List")]
-[Popup(PopupAttribute.PopupSource.UdonBehaviour, "@udonTargets", true)]
+[Popup("behaviour", "@udonTargets", true)]
 public string[] udonEvents;
 ```
 
@@ -422,11 +437,11 @@ You can read more about `[Popup]` and how it can be populated [right here](https
 Provides a slider to control the value in a predefined range, supports both floats and ints.
 
 ```c#
-[RangeSlider(1, 10)] [UdonPublic]
+[RangeSlider(1, 10)] [UTEditor]
 public float floatValue;
 
 // If the value is int - slider will auto snap to only int values
-[RangeSlider(3, 20)] [UdonPublic]
+[RangeSlider(3, 20)] [UTEditor]
 public int intValue;
 ```
 
@@ -444,13 +459,13 @@ You can provide a method, or a variable, to populate the popup options list. See
 
 ```c#
 // Use a variable to populate the popup options
-[SectionHeader("Popups")] [Popup("@popupOptions")] [UdonPublic]
+[SectionHeader("Popups")] [Popup("@popupOptions")] [UTEditor]
 public string popupVar;
 
 [NonSerialized] public string[] popupOptions = {"foo", "bar", "fizz", "buzz"};
 
 // You can also use a method to calculate options dynamically
-[SectionHeader("Popups")] [Popup("GetOptions")] [UdonPublic]
+[SectionHeader("Popups")] [Popup("GetOptions")] [UTEditor]
 public string popupVar;
 
 public string[] GetOptions() {
@@ -460,7 +475,11 @@ public string[] GetOptions() {
 
 ![s](https://cdn.vrchat.sh/ut/Popup%20Basic.png)
 
-`[Popup(PopupSource sourceType, string methodName, [bool hideLabel])]`
+> PopupSource and ShaderPropTypes are both **DEPRECATED** since UdonToolkit v0.4.0, use 
+
+**DEPRECATED** `[Popup(PopupSource sourceType, string methodName, [[ShaderPropType shaderPropType], [bool hideLabel]])]`
+
+`[Popup(PopupSource sourceType, string methodName, [[ShaderPropType shaderPropType], [bool hideLabel]])]`
 
 By providing an explicit `sourceType` other than `Method` you can use the built-in Toolkit's ability to fetch a list of Animator Triggers, Udon Behaviour Custom Events or Shader Properties of a particular type. If there are no triggers or events available - the UI will inform you about it.
 
@@ -470,29 +489,29 @@ You can combine this with [`[ListView]` attribute](https://github.com/orels1/Udo
 
 ```c#
 // We use `[Horizontal]` to visually connect the source and the popup
-[Horizontal("AnimationTrigger")] [HideLabel] [UdonPublic]
+[Horizontal("AnimationTrigger")] [HideLabel] [UTEditor]
 public Animator animator;
 
 // Using an Animator source type to auto fetch Triggers from the `animator` variable
-[Horizontal("AnimationTrigger")] [Popup(PopupAttribute.PopupSource.Animator, "@animator", true)] [UdonPublic]
+[Horizontal("AnimationTrigger")] [Popup("animator, "@animator", true)] [UTEditor]
 public string somePopupVar;
 
-[Horizontal("BehaviourTrigger")] [HideLabel] [UdonPublic]
+[Horizontal("BehaviourTrigger")] [HideLabel] [UTEditor]
 public UdonBehaviour behaviour;
 
 // Using an UdonBehaviour source type to auto fetch Custom Events from the `behaviour` variable
-[Horizontal("BehaviourTrigger")] [Popup(PopupAttribute.PopupSource.UdonBehaviour, "@behaviour", true)] [UdonPublic]
+[Horizontal("BehaviourTrigger")] [Popup("behaviour", "@behaviour", true)] [UTEditor]
 public string behaviourPopupVar;
 
-[Horizontal("ShaderProperty")] [HideLabel] [UdonPublic]
+[Horizontal("ShaderProperty")] [HideLabel] [UTEditor]
 public Shader shader;
 
 // Using a Shader source type to auto fetch `float` Shader Properties from the `shader` variable
-[Horizontal("ShaderProperty")] [Popup(PopupAttribute.PopupSource.Shader, "@shader", true)] [UdonPublic]
+[Horizontal("ShaderProperty")] [Popup("shader", "@shader", true)] [UTEditor]
 public string shaderPopupVar;
 
 // You can also specify which type of shader proeprty to grab
-[Popup(PopupAttribute.PopupSource.Shader, "@shader", PopupAttribute.ShaderPropType.Vector, false)] [UdonPublic]
+[Popup("shader", "@shader","vector", false)] [UTEditor]
 public string shaderPopupVectorVar;
 ```
 
@@ -510,7 +529,7 @@ Combines well with things like [`[HideIf]` attribute](https://github.com/orels1/
 
 ```c#
 // Use the variable name as the toggle label
-[Toggle] [UdonPublic]
+[Toggle] [UTEditor]
 public bool addSFX;
 
 // Combine with [HideIf] to hide a variable that is irrelevant if the toggle is `false`
@@ -518,7 +537,7 @@ public bool addSFX;
 public float someThirdVar;
 
 // Use a custom toggle label
-[Toggle("Custom Label")] [UdonPublic]
+[Toggle("Custom Label")] [UTEditor]
 public bool extraToggle;
 ```
 
@@ -526,9 +545,9 @@ public bool extraToggle;
 
 ***
 
-### UdonPublic  
+### UTEditor  
 
-`[UdonPublic([string customVarName])]`
+`[UTEditor([string customVarName])]`
 
 Specifies that the variable should be synced into the actual Udon Behaviour variables.
 
@@ -536,10 +555,10 @@ You can provide a `customVarName` as an argument if you want to use different va
 
 ```c#
 // In MyBehaviourController.cs
-[UdonPublic] public bool active = true;
+[UTEditor] public bool active = true;
 
 // Pass a custom variable name
-[UdonPublic("crypticVar")] public float readableVariableName;
+[UTEditor("crypticVar")] public float readableVariableName;
 
 ...
 
@@ -556,12 +575,12 @@ public float crypticVar;
 
 `[UTEditor]`
 
-A helper attribute that allows to utilize the properties provided by UdonToolkit without syncing them to Udon Behaviour but with all the UI benefits. Use it same way you would use `[UdonPublic]`.
+A helper attribute that allows to utilize the properties provided by UdonToolkit without syncing them to Udon Behaviour but with all the UI benefits. Use it same way you would use `[UTEditor]`.
 
 Has no visual effects by itself.
 
 ```c#
-// This will display a section header despite not using `[UdonPublic]` and thus not syncing into Udon Behaviour
+// This will display a section header despite not using `[UTEditor]` and thus not syncing into Udon Behaviour
 [SectionHeader("General")] [UTEditor]
 public bool active = true;
 ```
