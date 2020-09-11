@@ -561,6 +561,37 @@ Has no visual effects by itself.
 public bool active = true;
 ```
 
+### Disabled
+
+`[Disabled([string methodName])]`
+
+Disables the editing of the provided field completely, or based on the provided `methodName`. Useful when manually populating fields via editor scripts (like with `OnValueChanged`) or in runtime.
+
+When used with `ListView` it should be put on the first field in the list view.
+
+```c#
+// Make a field read only
+[Disabled]
+public bool toggleThings;
+
+// Make a field read only based on a method return value
+[Disabled("GetDisabled")]
+public float disabledFloat;
+
+public bool GetDisabled() {
+  return gameObject.activeSelf;
+}
+
+public bool allowEditing;
+
+// Make a list view read only
+[ListView("Stuff")][Disabled("@!allowEditing")][UTEditor]
+public Transform[] objects;
+
+[ListView("Stuff")][UTEditor]
+public string[] objectDescriptions;
+```
+
 ## Method Attributes
 
 These attributes are meant to be added to your public methods and are handled separately. The UI for these is rendered after the main inspector is done, so they will always be at the bottom.
