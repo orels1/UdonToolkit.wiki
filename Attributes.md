@@ -35,6 +35,59 @@ public class MyUdonSharpBehaviour : UdonSharpBehaviour {}
 
 ***
 
+### OnBeforeEditor
+
+`[OnBeforeEditor(string methodName)]`
+
+Calls the specified method every editor update loop before all the editor code was executed. The `SerializedObject` is passed to your method as a parameter which you can use to perform any necessary modifications.
+
+```c#
+[OnBeforeEditor("BeforeEditor")]
+public class MyUdonSharpBehaviour : UdonSharpBehaviour {
+  public void BeforeEditor(SerializedObject obj) {
+    // do stuff
+  }
+}
+```
+
+***
+
+### OnAfterEditor
+
+`[OnAfterEditor(string methodName)]`
+
+Calls the specified method every editor update loop after all the editor code was executed. This will contain all the latest values before they are saved into the object. The `SerializedObject` is passed to your method as a parameter which you can use to perform any necessary modifications.
+
+```c#
+[OnAfterEditor("AfterEditor")]
+public class MyUdonSharpBehaviour : UdonSharpBehaviour {
+  public void AfterEditor(SerializedObject obj) {
+    // do stuff
+  }
+}
+```
+
+***
+
+### OnValuesChanged
+
+`[OnValuesChanged(string methodName)]`
+
+Calls the specified method whenever any value has been changed by the user in the inspector. The `SerializedObject` is passed to your method as a parameter which you can use to perform any necessary modifications.
+
+> If you need to react to a specific value change - use a field-level [`OnValueChanged` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#onvaluechanged)
+
+```c#
+[OnValuesChanged("ValuesChangeHandler")]
+public class MyUdonSharpBehaviour : UdonSharpBehaviour {
+  public void ValuesChangeHandler(SerializedObject obj) {
+    // do stuff
+  }
+}
+```
+
+***
+
 ## Field Attributes
 
 These attributes are meant to go on public fields of your Controller. They serve as UI building blocks and provide an ability to react to value changes, for example if you would like to do something specific in the scene when user checks a checkbox.
