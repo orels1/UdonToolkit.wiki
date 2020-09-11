@@ -549,12 +549,14 @@ public bool extraToggle;
 
 `[UTEditor]`
 
-A helper attribute that allows UdonToolkit's stackable Attribute system to works. Most attributes won't work without it. TL;DR: Unity doesn't like having multiple PropertyDrawer attributes so UdonToolkit technically tries to behave like a single PropertyDrawer with a bunch of modifiers stacked on top. Due to that the modifiers need a "base" to work off, `[UTEditor]` is that base
+A helper attribute that allows UdonToolkit's stackable Attribute system to works. Most attributes won't work without it.
+
+**TL;DR**: Unity doesn't like having multiple PropertyDrawer attributes, so UdonToolkit technically tries to behave like a single PropertyDrawer with a bunch of modifiers stacked on top. Due to that the modifiers need a "base" to work off, `[UTEditor]` is that base.
 
 Has no visual effects by itself.
 
 ```c#
-// This will display a section header `[UTEditor]`
+// This will display a section header
 [SectionHeader("General")] [UTEditor]
 public bool active = true;
 ```
