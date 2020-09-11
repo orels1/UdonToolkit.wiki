@@ -547,40 +547,14 @@ public bool extraToggle;
 
 ### UTEditor  
 
-`[UTEditor([string customVarName])]`
-
-Specifies that the variable should be synced into the actual Udon Behaviour variables.
-
-You can provide a `customVarName` as an argument if you want to use different variable names in the Udon Behaviour and in its controller. That might be useful if you already have a written behaviour, but you want better / more readable names in the inspector without refactoring the original code.
-
-```c#
-// In MyBehaviourController.cs
-[UTEditor] public bool active = true;
-
-// Pass a custom variable name
-[UTEditor("crypticVar")] public float readableVariableName;
-
-...
-
-// In MyBehaviour.cs
-public bool active = true;
-
-// This will get its value from `readableVariableName`
-public float crypticVar;
-```
-
-***
-
-### UTEditor  
-
 `[UTEditor]`
 
-A helper attribute that allows to utilize the properties provided by UdonToolkit without syncing them to Udon Behaviour but with all the UI benefits. Use it same way you would use `[UTEditor]`.
+A helper attribute that allows UdonToolkit's stackable Attribute system to works. Most attributes won't work without it. TL;DR: Unity doesn't like having multiple PropertyDrawer attributes so UdonToolkit technically tries to behave like a single PropertyDrawer with a bunch of modifiers stacked on top. Due to that the modifiers need a "base" to work off, `[UTEditor]` is that base
 
 Has no visual effects by itself.
 
 ```c#
-// This will display a section header despite not using `[UTEditor]` and thus not syncing into Udon Behaviour
+// This will display a section header `[UTEditor]`
 [SectionHeader("General")] [UTEditor]
 public bool active = true;
 ```
