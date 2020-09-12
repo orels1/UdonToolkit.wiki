@@ -94,7 +94,9 @@ These attributes are meant to go on public fields of your Controller. They serve
 
 **Note**: these attributes use a property modifier approach, as unity doesn't allow stacking multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UTEditor]` attribute, or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
 
-**Attribute Order**: some attributes affect whether the field is displayed or not, for those - order of the attributes is important. Attributes are evaluated in reverse - from last (the one before the `public`/`private` keywords) to first. You can manually adjust the order of the attribute without changing its actual position by adding an extra `int` param at the end. Most attributes will respect the visibility value passed to them and hide themselves. Here's an example.
+#### Attribute Order
+
+Some attributes affect whether the field is displayed or not, for those - order of the attributes is important. Attributes are evaluated in reverse - from last (the one before the `public`/`private` keywords) to first. You can manually adjust the order of the attribute without changing its actual position by adding an extra `int` param at the end. Most attributes will respect the visibility value passed to them and hide themselves. Here's an example.
 
 ```c#
 // This will not hide the SectionHeader but will hide the field itself
