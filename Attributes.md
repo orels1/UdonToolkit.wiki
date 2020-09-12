@@ -94,7 +94,27 @@ These attributes are meant to go on public fields of your Controller. They serve
 
 **Note**: these attributes use a property modifier approach, as unity doesn't allow stacking multiple property drawers otherwise. Make sure to use them in combination with a `[UTEditor]` or an `[UTEditor]` attribute, or they will not do anything. Both of those should go last in the chain, right before the `public` keyword.
 
-Many of them can be combined to form more elaborate UI systems, so something like this is completely normal
+**Attribute Order**: some attributes affect whether the field is displayed or not, for those - order of the attributes is important. Attributes are evaluated in reverse - from last (the one before the `public`/`private` keywords) to first. You can manually adjust the order of the attribute without changing its actual position by adding an extra `int` param at the end. Most attributes will respect the visibility value passed to them and hide themselves. Here's an example.
+
+```c#
+// This will not hide the SectionHeader but will hide the field itself
+[HideIf("@someBool")]
+[SectionHeader("Test")]
+[UTEditor]
+public float foo;
+
+// This will hide the SectionHeader and the field itself
+[SectionHeader("Other Test")]
+[HideIf("@someBool")]
+[UTEditor]
+public float var;
+
+public bool someBool;
+```
+
+This kind of behaviour is intentional and is helpful in cases where you only want to hide the field but leave the Section Header for the fields below, etc.
+
+Many of these attributes can be combined to form more elaborate UI systems, so something like this is completely normal
 
 ```c#
 [OnValueChanged("HandleChange"]
