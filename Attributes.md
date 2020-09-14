@@ -546,6 +546,13 @@ public string popupVar;
 public string[] GetOptions() {
   return new [] { "foo", "bar", "fizz", "buzz" };
 }
+
+// The method can accept a serialized property if you want to dynamically generate the options
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+public string[] GetOptions(SerializedProperty prop) {
+  return new [] { $"options for {prop.name}" };
+}
+#endif
 ```
 
 ![s](https://cdn.vrchat.sh/ut/Popup%20Basic.png)
@@ -560,9 +567,13 @@ By providing an explicit `sourceType` other than `Method` you can use the built-
 
 There are plans to add more sources in the future, like Material properties and other native elements.
 
-You can combine this with [`[ListView]` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview) to achieve dictionary-style results for Udon Behaviours.
+You can combine this with [`[ListView]` attribute](https://github.com/orels1/UdonToolkit/wiki/Attributes#listview) to achieve dictionary-style results for Udon Behaviours. When used inside `ListView` - the popup method will be called with the `Serialized Property` of the current element on the opposing array (see example below).
 
 ```c#
+// a namespace to work with Lists
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+using System.Collections.Generic;
+#endif
 // We use `[Horizontal]` to visually connect the source and the popup
 [Horizontal("AnimationTrigger")] [HideLabel] [UTEditor]
 public Animator animator;
@@ -588,6 +599,30 @@ public string shaderPopupVar;
 // You can also specify which type of shader proeprty to grab
 [Popup("shader", "@shader","vector", false)] [UTEditor]
 public string shaderPopupVectorVar;
+
+[ListView("Test List")]
+public Transform[] transforms;
+
+[ListView("Test List")]
+[Popup("GetChildrenOptions")]
+public string[] selectedChildren;
+
+#if !COMPILER_UDONSHARP && UNITY_EDITOR
+// prop in this case is the element of `transforms` array on the current index
+public string[] GetChildrenOptions(SerializedProperty prop) {
+  var transObj = (Transform) prop.objectReferenceValue;
+  if (transObj == null) {
+    return new[] { "-- no transform set --"};
+  }
+  var childList = new List<string>();
+  for (int i = 0; i < transObj.childCount; i++) {
+    var child = transObj.GetChild(i);
+    childList.Add(child.name);
+  }
+    
+  return childList.ToArray();
+}
+#endif
 ```
 
 ![s](https://cdn.vrchat.sh/ut/Popup%20Custom%20Source.png)
