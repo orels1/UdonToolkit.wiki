@@ -31,7 +31,7 @@ Examples of Udon Toolkit usage for real-world scenarios
 
 ## [Create Your Own](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own)
 
-Create custom behaviour UIs for your own code
+Create custom behaviour UIs for your own code [Deprecated, use the above]
 
 [UTController class](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#utcontroller-class)  
 [Controller Generator](https://github.com/orels1/UdonToolkit/wiki/Create-Your-Own#controller-generator)  
@@ -44,6 +44,9 @@ A collection of attributes to create custom UIs for your own behaviours
 
 [CustomName](https://github.com/orels1/UdonToolkit/wiki/Attributes#customname)  
 [HelpMessage](https://github.com/orels1/UdonToolkit/wiki/Attributes#helpmessage)  
+[OnBeforeEditor](https://github.com/orels1/UdonToolkit/wiki/Attributes#onbeforeeditor)  
+[OnAfterEditor](https://github.com/orels1/UdonToolkit/wiki/Attributes#onaftereditor)  
+[OnValuesChanged](https://github.com/orels1/UdonToolkit/wiki/Attributes#onvalueschanged)  
 
 ### Field Attributes
 
@@ -57,8 +60,8 @@ A collection of attributes to create custom UIs for your own behaviours
 [RangeSlider](https://github.com/orels1/UdonToolkit/wiki/Attributes#rangeslider)  
 [Popup](https://github.com/orels1/UdonToolkit/wiki/Attributes#popup)  
 [Toggle](https://github.com/orels1/UdonToolkit/wiki/Attributes#toggle)   
-[UdonPublic](https://github.com/orels1/UdonToolkit/wiki/Attributes#udonpublic)  
 [UTEditor](https://github.com/orels1/UdonToolkit/wiki/Attributes#uteditor)  
+[Disabled](https://github.com/orels1/UdonToolkit/wiki/Attributes#disabled)  
 
 ### Method Attributes
 
