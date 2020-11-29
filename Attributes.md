@@ -408,7 +408,7 @@ public void HandleSliderChange(SerializedObject obj, SerializedProperty value) {
 #endif
 ```
 
-> Check `UTTestController.cs` for live examples!
+> Check `CustomUISample.cs` for live examples!
 
 ***
 

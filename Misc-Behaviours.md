@@ -182,6 +182,8 @@ _Sends events to other behaviours when an object enters and exits a trigger coll
 
 - **Active**: Specifies whether the triggers will fire, as just disabling the object doesn't stop it from reacting to enter/exit events
 - **Collide With**: Specifies the list of layers to filter out the objects you don't want to react to
+- **Collide With Local Players**: Specifies whether the event would fire on local player collisions
+- **Collide With Remote Players**: Specifies whether the event would fire on remote player collisions
 - **Networked**: Specifies whether the events should be sent over the network or only fired locally
 - **Network Target**: Specifies who to send the network events to
 - **Enter Events List**: A list of Udon Behaviours and Events to send when the correct object enters the trigger collider
@@ -195,13 +197,15 @@ _Sends events to other behaviours when an object enters and exits a trigger coll
 
 #### Usage / Examples
 
-This is an equivalent of VRC SDK2's `Trigger Enter` and `Trigger Exit` triggers with some small exceptions due to current Udon limitations (as of July 2020).
+This is an equivalent of VRC SDK2's `Trigger Enter` and `Trigger Exit` triggers
 
-The UI will try to guide you around the main pitfalls, but in short - you should follow this small set of rules to have everything working as expected.
+Some things to note when using Area Triggers
 
-- Setting `Collide With` to either `Player` or `PlayerLocal` on one of the default layers - won't work, as vrchat doesn't allow us to check whether the player is local or remote. One of the solutions to this is to create a new layer in unity, make it collide with either of these and set the `Area Trigger` to it
-- Generally speaking you would want the `Area Trigger` to be on the `MirrorReflection` layer to avoid some weird vrchat issues, unless you have a case where you need a custom layer, e.g. like the one described above
-- Do not use the `Networked` option if `Collide With` is set to `Player`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance. A good rule of thumb when it comes to things like this: "if everyone can see object X enter trigger Y - you can keep everything local"
+- Do not use the `LocalPlayer` or `Player` layers in the `Collide With` option, use the `Collide With Local Players` and `Collide With Remote Players` checkboxes instead
+- Generally speaking you would want the `Area Trigger` to be on the `MirrorReflection` layer to avoid some weird vrchat issues, unless you have a case where you need a custom layer
+- Do not use the `Networked` option if you are using `Collide With Remote Players`, as this will make everyone send events to everyone all the time, causing oversync and possibly desyncing people in the instance.
+
+> A good rule of thumb when it comes to things like collisions: "if everyone can see object X enter trigger Y - you can keep everything local"
 
 ***
 
@@ -303,11 +307,7 @@ _Switches skybox materials or smoothly adjusts values of a single skybox materia
 
 #### Parameters
 
-- **Default Skybox**: First skybox material to transition from
-- **Default Floats List**: A list of numeric parameters to transition from
-- **Default Color List**: A list of color parameters to transition from
-- **Default Vector3 List**: A list of Vector3 parameters to transition from
-- **Active Skybox**: _This should be set to the `Default Skybox` material if not using `Instant Transition`. Second skybox material to transition to
+- **Active Skybox**: The skybox material to transition to
 - **Active Floats List**: A list of numeric parameters to transition to
 - **Active Color List**: A list of color parameters to transition to
 - **Active Vector3 List**: A list of Vector3 parameters to transition to
@@ -322,19 +322,19 @@ _Switches skybox materials or smoothly adjusts values of a single skybox materia
 
 Main thing to decide on when using this is whether you need to transition instantly or slowly over time. If you want to transition instantly - its very simple
 
-- Prepare 2 skybox materials, plug one into the `Default Skybox` and the other into `Active Skybox`
+- Select a material you want to swap the skybox to and put it into the `Active Skybox` field
 - Send a `Trigger` event from one of the Udon Toolkit's many triggers when you want to switch
 - Done
 
 If you want to slowly transition between different settings, e.g. between high exposure and low exposure to imitate the day/night cycle - its a bit of a different setup
 
 - Uncheck the `Instant Transition` checkbox and specify the `Lerp Time` in seconds
-- Expand the `Default Floats List` and click `Add Element`
-- Choose `_Exposure` from the dropdown and set the value you want to transition from (e.g. 1.3)
 - Expand the `Active Floats List` and click `Add Element`
 - Choose `_Exposure` from the dropdown and set the value you want to transition to (e.g. 0.2)
 - Send a `Trigger` event from one of the Udon Toolkit's triggers when you want to start transitioning
 - Done
+
+> The Skybox Adjustment behaviour will use currently active values as a starting point (as of version v0.4.5)
 
 ***
 
@@ -368,6 +368,8 @@ _Switches between two different fog settings - instantly, or over time_
 
 Very similar to [`Skybox Adjustment`](https://github.com/orels1/UdonToolkit/wiki/Misc-Behaviours/#skybox-adjustment) in terms of functionality.  
 Set the Default and Active setting and then use something like an `Area Trigger` to switch between them when a player enters or exits a particular area.
+
+If you want to just slowly adjust from current values to the Active values - you don't have to set the `Default` settings at all. Those are only needed if you want to use 2 specific states and toggle between them.
 
 ## Advanced
 
